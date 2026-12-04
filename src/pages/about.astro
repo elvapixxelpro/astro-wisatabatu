@@ -1,0 +1,215 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { advantages, buildWaLink } from '../data/siteData';
+
+const waUrl = buildWaLink(
+  'Halo Jelajah Batu, saya ingin bertanya tentang panduan wisata keluarga di Kota Batu.'
+);
+
+const travelTips = [
+  {
+    icon: 'bi-car-front',
+    title: 'Akses Transportasi Mudah',
+    desc: 'Sekitar 40 menit dari Stasiun Malang atau Bandara Abdulrachman Saleh, dan sekitar 2 jam dari Surabaya via Tol Pandaan–Malang.',
+    img: '/images/blog-rute.jpg',
+    alt: 'Akses jalan pegunungan yang lancar dan asri menuju Kota Batu'
+  },
+  {
+    icon: 'bi-sun',
+    title: 'Musim & Jam Nyaman',
+    desc: 'Mei hingga September menawarkan langit cerah sepanjang pagi. Kunjungi destinasi luar ruang pukul 07.30–11.00 WIB sebelum kabut turun.',
+    img: '/images/paralayang.jpg',
+    alt: 'Langit pagi yang cerah di dataran tinggi Kota Batu pada musim kemarau'
+  },
+  {
+    icon: 'bi-backpack2',
+    title: 'Kenyamanan Segala Usia',
+    desc: 'Banyak destinasi menyediakan jalur landai ramah stroller dan kursi roda, lengkap dengan area istirahat keluarga dan kuliner hangat.',
+    img: '/images/blog-balita.jpg',
+    alt: 'Keluarga berjalan santai bersama anak balita di jalur hutan pinus yang nyaman'
+  }
+];
+---
+
+<MainLayout
+  title="Tentang Kami — Jelajah Batu"
+  description="Mengenal Jelajah Batu, portal kurasi destinasi wisata keluarga ramah anak dan lansia di Kota Batu, Jawa Timur."
+>
+  <Navbar />
+
+  <main class="flex-grow-1 pb-5">
+    <!-- Page Header -->
+    <section class="bg-jb-primary text-white py-5 mb-5">
+      <div class="container py-2">
+        <nav aria-label="breadcrumb" class="mb-3">
+          <ol class="breadcrumb small mb-0">
+            <li class="breadcrumb-item"><a href="/" class="text-white-50 text-decoration-none">Beranda</a></li>
+            <li class="breadcrumb-item active text-white" aria-current="page">About</li>
+          </ol>
+        </nav>
+        <span class="text-uppercase fw-semibold small d-block mb-2" style="color: var(--jb-secondary-container); letter-spacing: 0.06em;">
+          Tentang Jelajah Batu
+        </span>
+        <h1 class="font-headline fw-bold display-5 text-white mb-3" style="max-width: 720px;">
+          Sahabat Perencanaan Liburan Keluarga di Kota Batu
+        </h1>
+        <p class="text-white-50 fs-5 mb-0" style="max-width: 640px;">
+          Kami merangkum informasi rute, jam buka, harga tiket, serta kenyamanan fasilitas agar orang tua dapat fokus menikmati waktu berkualitas bersama anak dan keluarga besar.
+        </p>
+      </div>
+    </section>
+
+    <!-- Story & Kota Batu Overview -->
+    <section class="container py-2 mb-5">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6">
+          <div class="rounded-3 overflow-hidden border border-jb bg-white">
+            <img
+              src="/images/hutan-pinus.jpg"
+              alt="Panorama perbukitan hijau dan hutan pinus di Kota Batu"
+              class="w-100 object-fit-cover"
+              style="aspect-ratio: 4/3;"
+            />
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <span class="text-jb-secondary text-uppercase fw-semibold small d-block mb-1" style="letter-spacing: 0.06em;">
+            Pesona Dataran Tinggi
+          </span>
+          <h2 class="font-headline fw-bold h1 mb-3">
+            Sejuknya Lembah Panderman untuk Tiga Generasi
+          </h2>
+          <p class="text-jb-muted mb-3">
+            Terletak di ketinggian rata-rata 870 meter di atas permukaan laut, Kota Batu dikenal sebagai kota wisata pegunungan dengan suhu harian yang bersahabat antara 18 hingga 24°C.
+          </p>
+          <p class="text-jb-muted mb-4">
+            Berbeda dari destinasi pegunungan yang melelahkan, sebagian besar lokasi wisata di Batu berada berdekatan dengan akses jalan beraspal baik, area parkir memadai, serta pilihan kuliner hangat yang cocok untuk balita hingga lansia.
+          </p>
+
+          <div class="row g-3">
+            <div class="col-12 col-sm-4">
+              <div class="bg-jb-surface-low border border-jb rounded-3 p-3 h-100">
+                <div class="font-headline fw-bold fs-4 text-jb-primary">870 mdpl</div>
+                <div class="text-jb-muted small">Udara sejuk alami</div>
+              </div>
+            </div>
+            <div class="col-12 col-sm-4">
+              <div class="bg-jb-surface-low border border-jb rounded-3 p-3 h-100">
+                <div class="font-headline fw-bold fs-4 text-jb-secondary">45+ Lokasi</div>
+                <div class="text-jb-muted small">Alam &amp; edukasi</div>
+              </div>
+            </div>
+            <div class="col-12 col-sm-4">
+              <div class="bg-jb-surface-low border border-jb rounded-3 p-3 h-100">
+                <div class="font-headline fw-bold fs-4 text-jb-primary">&lt; 20 Mnt</div>
+                <div class="text-jb-muted small">Jarak antarlokasi</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Keunggulan -->
+    <section class="bg-jb-surface-low border-top border-bottom border-jb py-5 mb-5">
+      <div class="container py-2">
+        <div class="mb-4">
+          <span class="text-jb-secondary text-uppercase fw-semibold small d-block mb-1" style="letter-spacing: 0.06em;">
+            Nilai Utama Kami
+          </span>
+          <h2 class="font-headline fw-bold h1 mb-0">Standar Kurasi Wisata Jelajah Batu</h2>
+        </div>
+
+        <div class="row g-4">
+          {advantages.map((adv) => (
+            <div class="col-12 col-sm-6 col-lg-3">
+              <article class="card card-jb h-100 overflow-hidden d-flex flex-column">
+                <div class="card-jb-img-wrap position-relative">
+                  <img src={adv.img} alt={adv.alt} loading="lazy" />
+                  <span class="badge rounded-pill bg-white border border-jb text-jb-primary position-absolute top-0 start-0 m-3 px-3 py-2 fw-medium">
+                    {adv.metric}
+                  </span>
+                </div>
+                <div class="p-4 d-flex flex-column flex-grow-1">
+                  <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="d-inline-flex align-items-center justify-content-center rounded bg-jb-surface-low text-jb-primary border border-jb flex-shrink-0" style="width: 34px; height: 34px;">
+                      <i class={`bi ${adv.icon}`}></i>
+                    </span>
+                    <h3 class="h6 fw-semibold mb-0">{adv.title}</h3>
+                  </div>
+                  <p class="text-jb-muted small mb-0">{adv.desc}</p>
+                </div>
+              </article>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Panduan Praktis & Gambar -->
+    <section class="container py-2 mb-5">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-7">
+          <span class="text-jb-secondary text-uppercase fw-semibold small d-block mb-1" style="letter-spacing: 0.06em;">
+            Informasi Kunjungan
+          </span>
+          <h2 class="font-headline fw-bold h1 mb-4">Hal Penting Sebelum Berangkat ke Batu</h2>
+
+          <div class="d-flex flex-column gap-3">
+            {travelTips.map((tip) => (
+              <div class="card card-jb p-3 p-sm-4">
+                <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-3">
+                  <img
+                    src={tip.img}
+                    alt={tip.alt}
+                    class="tip-thumb-img border border-jb"
+                    loading="lazy"
+                  />
+                  <div>
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                      <i class={`bi ${tip.icon} text-jb-secondary`}></i>
+                      <h3 class="h6 fw-semibold mb-0">{tip.title}</h3>
+                    </div>
+                    <p class="text-jb-muted small mb-0">{tip.desc}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="rounded-3 overflow-hidden border border-jb bg-white mb-3">
+            <img
+              src="/images/blog-rute.jpg"
+              alt="Jalan pegunungan berhias hutan pinus menuju Kota Batu"
+              class="w-100 object-fit-cover"
+              style="aspect-ratio: 4/3;"
+              loading="lazy"
+            />
+          </div>
+          <div class="card card-jb p-4 bg-jb-surface-low">
+            <h3 class="h5 fw-semibold mb-2">Butuh Rekomendasi Rute Khusus?</h3>
+            <p class="text-jb-muted small mb-3">
+              Konsultasikan rencana perjalanan keluarga Anda dengan tim lokal kami secara gratis.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href={waUrl} target="_blank" rel="noopener noreferrer" class="btn btn-jb-primary px-4 py-2 d-inline-flex align-items-center gap-2">
+                <i class="bi bi-whatsapp"></i>
+                <span>Hubungi Tim Kami</span>
+              </a>
+              <a href="/paket" class="btn btn-jb-secondary px-4 py-2">
+                Lihat Paket
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</MainLayout>

@@ -1,0 +1,71 @@
+---
+import { buildWaLink } from '../data/siteData';
+
+const waUrl = buildWaLink(
+  'Halo Jelajah Batu, saya ingin bertanya tentang informasi wisata keluarga Kota Batu.'
+);
+---
+<footer class="bg-jb-primary text-white mt-auto">
+  <div class="container py-5">
+    <div class="row g-4">
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <span class="d-inline-flex align-items-center justify-content-center rounded bg-jb-secondary text-white" style="width: 38px; height: 38px;">
+            <i class="bi bi-image-alt fs-5"></i>
+          </span>
+          <span class="font-headline fw-bold fs-5">Jelajah Batu</span>
+        </div>
+        <p class="text-white-50 small mb-0" style="max-width: 320px;">
+          Portal informasi wisata keluarga Kota Batu. Membantu orang tua merencanakan liburan akhir pekan yang sejuk, aman, dan berkesan.
+        </p>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-2">
+        <h6 class="fw-semibold mb-3">Navigasi</h6>
+        <ul class="list-unstyled d-flex flex-column gap-2 small mb-0">
+          <li><a href="/" class="text-white-50 text-decoration-none">Beranda</a></li>
+          <li><a href="/about" class="text-white-50 text-decoration-none">About</a></li>
+          <li><a href="/paket" class="text-white-50 text-decoration-none">Paket</a></li>
+          <li><a href="/galeri" class="text-white-50 text-decoration-none">Galeri</a></li>
+          <li><a href="/blog" class="text-white-50 text-decoration-none">Blog</a></li>
+        </ul>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <h6 class="fw-semibold mb-3">Paket Keluarga</h6>
+        <ul class="list-unstyled d-flex flex-column gap-2 small mb-0">
+          <li><a href="/paket/sehari-seru-edukasi-satwa" class="text-white-50 text-decoration-none">Sehari Edukasi Satwa</a></li>
+          <li><a href="/paket/akhir-pekan-alam-apel" class="text-white-50 text-decoration-none">Akhir Pekan Alam &amp; Apel</a></li>
+          <li><a href="/paket/liburan-santai-keluarga" class="text-white-50 text-decoration-none">Liburan Santai 3 Generasi</a></li>
+          <li><a href="/paket" class="text-white-50 text-decoration-none">Lihat Semua Paket</a></li>
+        </ul>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-3">
+        <h6 class="fw-semibold mb-3">Pusat Informasi Wisata</h6>
+        <p class="text-white-50 small mb-2">
+          Jl. Panglima Sudirman No. 507, Pesanggrahan, Kota Batu, Jawa Timur 65313
+        </p>
+        <p class="font-mono-price small mb-2" style="color: var(--jb-secondary-container);">
+          08.00 – 17.00 WIB • Setiap Hari
+        </p>
+        <a
+          href={waUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-white-50 text-decoration-none small d-inline-flex align-items-center gap-2"
+        >
+          <i class="bi bi-whatsapp" style="color: #25d366;"></i>
+          <span>Konsultasi WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="border-top border-white border-opacity-10">
+    <div class="container py-3 d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2 small text-white-50">
+      <span>© 2026 Jelajah Batu. Informasi Wisata Keluarga Kota Batu.</span>
+      <span>Jawa Timur, Indonesia</span>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,248 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import { packages, buildWaLink, type TravelPackage } from '../../data/siteData';
+
+export function getStaticPaths() {
+  return packages.map((pkg) => ({
+    params: { slug: pkg.slug },
+    props: { pkg }
+  }));
+}
+
+interface Props {
+  pkg: TravelPackage;
+}
+
+const { pkg } = Astro.props;
+const otherPackages = packages.filter((p) => p.slug !== pkg.slug);
+const pkgWaUrl = buildWaLink(
+  `Halo Jelajah Batu, saya ingin memesan atau bertanya detail mengenai paket "${pkg.title}" (${pkg.price}).`
+);
+---
+
+<MainLayout
+  title={`${pkg.title} — Detail Paket Wisata | Jelajah Batu`}
+  description={pkg.desc}
+>
+  <Navbar />
+
+  <main class="flex-grow-1 pb-5">
+    <!-- Page Header -->
+    <section class="bg-jb-primary text-white py-5 mb-5">
+      <div class="container py-2">
+        <nav aria-label="breadcrumb" class="mb-3">
+          <ol class="breadcrumb small mb-0">
+            <li class="breadcrumb-item"><a href="/" class="text-white-50 text-decoration-none">Beranda</a></li>
+            <li class="breadcrumb-item"><a href="/paket" class="text-white-50 text-decoration-none">Paket</a></li>
+            <li class="breadcrumb-item active text-white" aria-current="page">{pkg.title}</li>
+          </ol>
+        </nav>
+
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+          <span class="badge rounded-pill bg-jb-secondary text-white px-3 py-2 fw-medium">
+            {pkg.badge}
+          </span>
+          <span class="font-mono-price small" style="color: var(--jb-secondary-container);">
+            {pkg.tag}
+          </span>
+        </div>
+
+        <h1 class="font-headline fw-bold display-5 text-white mb-3" style="max-width: 780px;">
+          {pkg.title}
+        </h1>
+        <p class="text-white text-opacity-75 fs-5 mb-0" style="max-width: 680px;">
+          {pkg.desc}
+        </p>
+      </div>
+    </section>
+
+    <!-- Detail Paket & Sidebar Pemesanan -->
+    <section class="container py-2 mb-5">
+      <div class="row g-4 align-items-start">
+        <!-- Konten Utama -->
+        <div class="col-lg-8">
+          <div class="rounded-3 overflow-hidden border border-jb bg-white mb-4">
+            <img
+              src={pkg.img}
+              alt={pkg.alt}
+              class="w-100 object-fit-cover"
+              style="aspect-ratio: 16/9;"
+            />
+          </div>
+
+          <div class="card card-jb p-4 p-md-5 mb-4">
+            <h2 class="font-headline fw-bold h3 mb-3">Tentang Paket Ini</h2>
+            <p class="text-jb-muted mb-4" style="line-height: 1.75;">
+              {pkg.fullDesc}
+            </p>
+
+            <h3 class="h5 fw-semibold text-jb-primary mb-3">Highlight Rute &amp; Pengalaman</h3>
+            <ul class="list-unstyled d-flex flex-column gap-2 text-jb-muted mb-0">
+              {pkg.highlights.map((hl) => (
+                <li class="d-flex align-items-start gap-2">
+                  <i class="bi bi-check-circle-fill text-jb-secondary mt-1"></i>
+                  <span>{hl}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Rundown Perjalanan -->
+          <div class="card card-jb p-4 p-md-5 mb-4">
+            <span class="text-jb-secondary text-uppercase fw-semibold small d-block mb-1" style="letter-spacing: 0.06em;">
+              Jadwal Harian
+            </span>
+            <h2 class="font-headline fw-bold h3 mb-4">Rundown Perjalanan Keluarga</h2>
+
+            <div class="d-flex flex-column gap-3">
+              {pkg.itinerary.map((step) => (
+                <div class="bg-jb-surface-low border border-jb rounded-3 p-3 p-md-4">
+                  <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-3">
+                    <img
+                      src={step.img}
+                      alt={step.alt}
+                      class="tip-thumb-img border border-jb"
+                      loading="lazy"
+                    />
+                    <div>
+                      <div class="font-mono-price text-jb-secondary small fw-medium mb-1">{step.time}</div>
+                      <h3 class="h6 fw-semibold mb-1">{step.activity}</h3>
+                      <p class="text-jb-muted small mb-0">{step.detail}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Catatan Penting -->
+          <div class="card card-jb p-4 p-md-5">
+            <h2 class="font-headline fw-bold h4 mb-3">Catatan Kenyamanan Keluarga</h2>
+            <ul class="list-unstyled d-flex flex-column gap-2 small text-jb-muted mb-0">
+              {pkg.notes.map((note) => (
+                <li class="d-flex align-items-start gap-2">
+                  <i class="bi bi-info-circle text-jb-secondary mt-1"></i>
+                  <span>{note}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <!-- Sidebar Ringkasan Harga -->
+        <div class="col-lg-4">
+          <div class="card card-jb p-4 sticky-lg-top" style="top: 6rem;">
+            <div class="pb-3 mb-3 border-bottom border-jb">
+              <small class="text-jb-muted d-block mb-1">Estimasi biaya mulai dari</small>
+              <div class="font-mono-price text-jb-primary fw-bold fs-3">{pkg.price}</div>
+            </div>
+
+            <div class="d-flex flex-column gap-3 small mb-4">
+              <div class="d-flex align-items-start gap-2">
+                <i class="bi bi-clock text-jb-secondary mt-1"></i>
+                <div>
+                  <div class="fw-semibold">Durasi</div>
+                  <div class="text-jb-muted">{pkg.duration}</div>
+                </div>
+              </div>
+              <div class="d-flex align-items-start gap-2">
+                <i class="bi bi-geo-alt text-jb-secondary mt-1"></i>
+                <div>
+                  <div class="fw-semibold">Area Kunjungan</div>
+                  <div class="text-jb-muted">{pkg.location}</div>
+                </div>
+              </div>
+              <div class="d-flex align-items-start gap-2">
+                <i class="bi bi-people text-jb-secondary mt-1"></i>
+                <div>
+                  <div class="fw-semibold">Kapasitas Minimal</div>
+                  <div class="text-jb-muted">{pkg.minPax}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <h3 class="h6 fw-semibold text-jb-primary mb-2">Sudah Termasuk</h3>
+              <div class="d-flex flex-wrap gap-2">
+                {pkg.includes.map((inc) => (
+                  <span class="badge badge-wrap bg-jb-surface-low text-jb-muted border border-jb fw-normal px-2 py-2">
+                    {inc}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div class="d-grid gap-2">
+              <a
+                href={pkgWaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-jb-secondary py-2 d-inline-flex align-items-center justify-content-center gap-2"
+              >
+                <i class="bi bi-whatsapp"></i>
+                <span>Pesan Paket via WhatsApp</span>
+              </a>
+              <a
+                href="/paket"
+                class="btn btn-outline-success border-jb text-jb-primary py-2 d-inline-flex align-items-center justify-content-center gap-2"
+              >
+                <i class="bi bi-arrow-left"></i>
+                <span>Kembali ke Semua Paket</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paket Lainnya -->
+    <section class="bg-jb-surface-low border-top border-bottom border-jb py-5">
+      <div class="container py-2">
+        <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4">
+          <div>
+            <span class="text-jb-secondary text-uppercase fw-semibold small d-block mb-1" style="letter-spacing: 0.06em;">
+              Alternatif Pilihan
+            </span>
+            <h2 class="font-headline fw-bold h2 mb-0">Paket Wisata Keluarga Lainnya</h2>
+          </div>
+          <a href="/paket" class="text-jb-secondary fw-medium text-decoration-none d-inline-flex align-items-center gap-1 small">
+            <span>Lihat Semua Paket</span>
+            <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="row g-4">
+          {otherPackages.map((other) => (
+            <div class="col-md-6">
+              <article class="card card-jb h-100 overflow-hidden d-flex flex-column">
+                <div class="card-jb-img-wrap position-relative">
+                  <img src={other.img} alt={other.alt} loading="lazy" />
+                  <span class="badge rounded-pill bg-white border border-jb text-jb-primary position-absolute top-0 end-0 m-3 px-3 py-2 fw-medium">
+                    {other.badge}
+                  </span>
+                </div>
+                <div class="p-4 d-flex flex-column justify-content-between flex-grow-1">
+                  <div>
+                    <span class="font-mono-price text-jb-secondary small d-block mb-2">{other.tag}</span>
+                    <h3 class="h5 fw-semibold mb-2">{other.title}</h3>
+                    <p class="text-jb-muted small mb-4">{other.desc}</p>
+                  </div>
+                  <div class="pt-3 border-top border-jb d-flex flex-wrap align-items-center justify-content-between gap-2">
+                    <span class="font-mono-price text-jb-primary fw-medium small">{other.price}</span>
+                    <a href={`/paket/${other.slug}`} class="btn btn-jb-primary px-3 py-2">
+                      Detail Paket
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</MainLayout>

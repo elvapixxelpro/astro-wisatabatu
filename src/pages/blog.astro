@@ -1,0 +1,251 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { blogs, buildWaLink } from '../data/siteData';
+
+const waUrl = buildWaLink(
+  'Halo Jelajah Batu, saya ingin bertanya tentang rute dan tips liburan keluarga di Kota Batu.'
+);
+
+const blogStats = [
+  { value: `${blogs.length} Panduan`, label: 'Artikel Kurasi Utama', tone: 'text-jb-primary' },
+  { value: '15+ Tips', label: 'Rute, Kuliner & Balita', tone: 'text-jb-secondary' },
+  { value: '18–24°C', label: 'Referensi Cuaca Batu', tone: 'text-jb-primary' },
+  { value: '100% Lokal', label: 'Ditulis Tim Kota Batu', tone: 'text-jb-secondary' }
+];
+---
+
+<MainLayout
+  title="Blog & Panduan Wisata — Jelajah Batu"
+  description="Artikel tips rute bebas macet, kuliner hangat ramah anak, dan panduan perlengkapan liburan keluarga ke Kota Batu."
+>
+  <Navbar />
+
+  <main class="flex-grow-1 pb-5">
+    <!-- Page Header (Hero) -->
+    <section class="bg-jb-primary text-white py-5">
+      <div class="container py-2">
+        <nav aria-label="breadcrumb" class="mb-3">
+          <ol class="breadcrumb small mb-0">
+            <li class="breadcrumb-item"><a href="/" class="text-white-50 text-decoration-none">Beranda</a></li>
+            <li class="breadcrumb-item active text-white" aria-current="page">Blog</li>
+          </ol>
+        </nav>
+        <span class="text-uppercase fw-semibold small d-block mb-2" style="color: var(--jb-secondary-container); letter-spacing: 0.06em;">
+          Blog &amp; Panduan Keluarga
+        </span>
+        <h1 class="font-headline fw-bold display-5 text-white mb-3" style="max-width: 720px;">
+          Tips Liburan Nyaman &amp; Bebas Repot di Kota Batu
+        </h1>
+        <p class="text-white-50 fs-5 mb-0" style="max-width: 640px;">
+          Kumpulan panduan praktis dari rute perjalanan, rekomendasi kuliner hangat, hingga persiapan membawa balita dan lansia.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section Stats (Di bawah Hero) -->
+    <section class="bg-jb-surface-low border-bottom border-jb py-4 mb-5">
+      <div class="container py-2">
+        <div class="row g-3">
+          {blogStats.map((stat) => (
+            <div class="col-6 col-lg-3">
+              <div class="bg-white border border-jb rounded-3 p-3 p-md-4 h-100">
+                <div class={`font-headline fw-bold fs-4 ${stat.tone}`}>{stat.value}</div>
+                <div class="text-jb-muted small">{stat.label}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Grid Artikel 3 Kolom -->
+    <section class="container py-2">
+      <div class="row g-3 align-items-center justify-content-between mb-4">
+        <div class="col-lg-6">
+          <h2 class="font-headline fw-bold h2 mb-1">Jelajahi Artikel Panduan</h2>
+          <p class="text-jb-muted small mb-0">Temukan tips rute, kuliner hangat, dan persiapan liburan keluarga.</p>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="input-group">
+            <span class="input-group-text bg-white border-jb text-jb-muted">
+              <i class="bi bi-search"></i>
+            </span>
+            <input
+              id="search-blog"
+              type="search"
+              class="form-control bg-white border-jb"
+              placeholder="Cari artikel, rute, kuliner, balita..."
+              aria-label="Cari artikel blog"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Artikel 3 Kolom -->
+      <div id="blog-grid" class="row g-4 mb-5">
+        {blogs.map((post) => {
+          const searchBlob = `${post.title} ${post.tag} ${post.desc} ${post.author} ${post.content.join(' ')}`.toLowerCase();
+          return (
+            <div class="col-12 col-md-6 col-lg-4 blog-item" data-search={searchBlob}>
+              <article id={post.slug} class="card card-jb h-100 overflow-hidden d-flex flex-column">
+                <div class="card-jb-img-wrap">
+                  <img src={post.img} alt={post.alt} loading="lazy" />
+                </div>
+                <div class="p-4 d-flex flex-column justify-content-between flex-grow-1">
+                  <div>
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                      <span class="badge rounded-pill bg-jb-badge-soft px-3 py-1 fw-medium">{post.tag}</span>
+                      <span class="font-mono-price text-jb-muted small">{post.readTime}</span>
+                    </div>
+                    <h3 class="h5 fw-semibold mb-2">{post.title}</h3>
+                    <p class="text-jb-secondary small fw-medium mb-2">Oleh {post.author} • {post.date}</p>
+                    <p class="text-jb-muted small mb-4">{post.desc}</p>
+                  </div>
+
+                  <div class="pt-3 border-top border-jb">
+                    <button
+                      type="button"
+                      class="btn btn-jb-primary btn-sm px-3 py-2 d-inline-flex align-items-center gap-2 blog-read-btn"
+                      data-bs-toggle="modal"
+                      data-bs-target="#blogReaderModal"
+                      data-title={post.title}
+                      data-tag={post.tag}
+                      data-meta={`${post.author} • ${post.date} • ${post.readTime}`}
+                      data-img={post.img}
+                      data-alt={post.alt}
+                      data-content={JSON.stringify(post.content)}
+                    >
+                      <span>Baca Artikel</span>
+                      <i class="bi bi-arrow-right"></i>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          );
+        })}
+      </div>
+
+      <p id="empty-blog-msg" class="d-none text-center py-5 text-jb-muted mb-5">
+        Tidak ada artikel yang cocok dengan kata kunci pencarian Anda.
+      </p>
+
+      <!-- CTA Box -->
+      <div class="card card-jb overflow-hidden bg-jb-surface-low">
+        <div class="row g-0">
+          <div class="col-lg-7 p-4 p-md-5 d-flex flex-column justify-content-center">
+            <h2 class="font-headline fw-bold h3 mb-2">Masih Bingung Menyusun Rute Harian di Batu?</h2>
+            <p class="text-jb-muted mb-4">
+              Tanyakan kondisi cuaca terkini, jam terbaik menuju destinasi, atau rekomendasi kuliner terdekat melalui WhatsApp.
+            </p>
+            <div>
+              <a href={waUrl} target="_blank" rel="noopener noreferrer" class="btn btn-jb-primary px-4 py-2 d-inline-flex align-items-center gap-2">
+                <i class="bi bi-whatsapp"></i>
+                <span>Tanya Kurator Lokal</span>
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-5 cta-img-wrap">
+            <img
+              src="/images/blog-rute.jpg"
+              alt="Rute jalan pegunungan hijau menuju destinasi wisata keluarga Kota Batu"
+              class="w-100 h-100 object-fit-cover"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal Pembaca Artikel -->
+    <div class="modal fade" id="blogReaderModal" tabindex="-1" aria-labelledby="blogModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content border-jb overflow-hidden">
+          <div class="modal-header border-jb">
+            <div>
+              <span id="blogModalTag" class="badge rounded-pill bg-jb-badge-soft px-3 py-1 fw-medium mb-2">Tag</span>
+              <h2 class="modal-title h4 font-headline fw-bold mb-1" id="blogModalTitle">Judul Artikel</h2>
+              <small class="text-jb-secondary fw-medium" id="blogModalMeta"></small>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body p-0">
+            <img id="blogModalImg" src="" alt="" class="w-100 object-fit-cover" style="max-height: 320px;" />
+            <div id="blogModalContent" class="p-4 d-flex flex-column gap-3 text-jb-muted" style="line-height: 1.75;"></div>
+          </div>
+          <div class="modal-footer border-jb">
+            <button type="button" class="btn btn-jb-primary px-4" data-bs-dismiss="modal">Tutup</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+
+  <script>
+    const searchInput = document.getElementById('search-blog') as HTMLInputElement | null;
+    const blogItems = document.querySelectorAll('.blog-item');
+    const emptyMsg = document.getElementById('empty-blog-msg');
+
+    function filterBlogs() {
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      let visibleCount = 0;
+
+      blogItems.forEach((item) => {
+        const text = item.getAttribute('data-search') || '';
+        const matches = !query || text.includes(query);
+        item.classList.toggle('d-none', !matches);
+        if (matches) visibleCount++;
+      });
+
+      if (emptyMsg) {
+        emptyMsg.classList.toggle('d-none', visibleCount > 0);
+      }
+    }
+
+    searchInput?.addEventListener('input', filterBlogs);
+
+    const modalTitle = document.getElementById('blogModalTitle');
+    const modalTag = document.getElementById('blogModalTag');
+    const modalMeta = document.getElementById('blogModalMeta');
+    const modalImg = document.getElementById('blogModalImg') as HTMLImageElement | null;
+    const modalContent = document.getElementById('blogModalContent');
+
+    document.querySelectorAll('.blog-read-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const title = btn.getAttribute('data-title') || '';
+        const tag = btn.getAttribute('data-tag') || '';
+        const meta = btn.getAttribute('data-meta') || '';
+        const img = btn.getAttribute('data-img') || '';
+        const alt = btn.getAttribute('data-alt') || '';
+        const rawContent = btn.getAttribute('data-content') || '[]';
+
+        if (modalTitle) modalTitle.textContent = title;
+        if (modalTag) modalTag.textContent = tag;
+        if (modalMeta) modalMeta.textContent = meta;
+        if (modalImg) {
+          modalImg.src = img;
+          modalImg.alt = alt;
+        }
+        if (modalContent) {
+          modalContent.innerHTML = '';
+          try {
+            const paragraphs: string[] = JSON.parse(rawContent);
+            paragraphs.forEach((pText) => {
+              const p = document.createElement('p');
+              p.className = 'mb-0';
+              p.textContent = pText;
+              modalContent.appendChild(p);
+            });
+          } catch {
+            // fallback empty
+          }
+        }
+      });
+    });
+  </script>
+</MainLayout>

@@ -1,0 +1,57 @@
+---
+const rawPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isActive = (path: string) => rawPath === path;
+---
+<header class="sticky-top navbar-jb">
+  <nav class="navbar navbar-expand-md py-3" aria-label="Navigasi Utama">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" href="/">
+        <span class="d-inline-flex align-items-center justify-content-center rounded bg-jb-primary text-white" style="width: 38px; height: 38px;">
+          <i class="bi bi-image-alt fs-5"></i>
+        </span>
+        <span class="d-flex flex-column">
+          <span class="font-headline fw-bold text-jb-primary lh-1" style="font-size: 1.05rem;">Jelajah Batu</span>
+          <small class="text-jb-secondary fw-medium" style="font-size: 0.75rem;">Portal Wisata Keluarga</small>
+        </span>
+      </a>
+
+      <button
+        class="navbar-toggler border-jb"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarJelajahBatu"
+        aria-controls="navbarJelajahBatu"
+        aria-expanded="false"
+        aria-label="Buka menu navigasi"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarJelajahBatu">
+        <ul class="navbar-nav mx-auto gap-md-4 my-3 my-md-0">
+          <li class="nav-item">
+            <a class={`nav-link nav-link-jb ${isActive('/') ? 'active' : ''}`} href="/">Beranda</a>
+          </li>
+          <li class="nav-item">
+            <a class={`nav-link nav-link-jb ${isActive('/about') ? 'active' : ''}`} href="/about">About</a>
+          </li>
+          <li class="nav-item">
+            <a class={`nav-link nav-link-jb ${isActive('/paket') ? 'active' : ''}`} href="/paket">Paket</a>
+          </li>
+          <li class="nav-item">
+            <a class={`nav-link nav-link-jb ${isActive('/galeri') ? 'active' : ''}`} href="/galeri">Galeri</a>
+          </li>
+          <li class="nav-item">
+            <a class={`nav-link nav-link-jb ${isActive('/blog') ? 'active' : ''}`} href="/blog">Blog</a>
+          </li>
+        </ul>
+
+        <div class="d-flex">
+          <a href="/#destinasi" class="btn btn-jb-primary px-4 py-2">
+            Jelajahi Destinasi
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>

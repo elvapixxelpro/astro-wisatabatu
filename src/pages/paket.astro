@@ -1,0 +1,212 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { packages, buildWaLink } from '../data/siteData';
+
+const customWaUrl = buildWaLink(
+  'Halo Jelajah Batu, saya ingin menyusun paket wisata keluarga custom di Kota Batu.'
+);
+
+const steps = [
+  {
+    num: '01',
+    title: 'Pilih Paket atau Rute',
+    desc: 'Tentukan durasi kunjungan (1 hari atau 2H 1M) yang paling sesuai dengan usia anak dan lansia.',
+    img: '/images/paket-edukasi.jpg',
+    alt: 'Wisata edukasi keluarga ramah anak di Kota Batu'
+  },
+  {
+    num: '02',
+    title: 'Konsultasi Tanggal & Vila',
+    desc: 'Tim kami membantu mengecek ketersediaan akomodasi keluarga dan menyesuaikan urutan lokasi.',
+    img: '/images/paket-santai.jpg',
+    alt: 'Vila keluarga yang tenang dengan suasana hutan pinus di Kota Batu'
+  },
+  {
+    num: '03',
+    title: 'Berangkat dengan Tenang',
+    desc: 'Nikmati liburan tanpa khawatir tiket, parkir, maupun jalur macet selama berada di Kota Batu.',
+    img: '/images/blog-rute.jpg',
+    alt: 'Perjalanan nyaman melewati jalan pegunungan hijau menuju Kota Batu'
+  }
+];
+---
+
+<MainLayout
+  title="Paket Wisata Keluarga — Jelajah Batu"
+  description="Pilihan paket wisata keluarga 1 hari hingga 2H 1M di Kota Batu: Jatim Park 2, Taman Bunga Selecta, Petik Apel Bumiaji, dan vila ramah anak."
+>
+  <Navbar />
+
+  <main class="flex-grow-1 pb-5">
+    <!-- Page Header -->
+    <section class="bg-jb-primary text-white py-5 mb-5">
+      <div class="container py-2">
+        <nav aria-label="breadcrumb" class="mb-3">
+          <ol class="breadcrumb small mb-0">
+            <li class="breadcrumb-item"><a href="/" class="text-white-50 text-decoration-none">Beranda</a></li>
+            <li class="breadcrumb-item active text-white" aria-current="page">Paket</li>
+          </ol>
+        </nav>
+        <span class="text-uppercase fw-semibold small d-block mb-2" style="color: var(--jb-secondary-container); letter-spacing: 0.06em;">
+          Rencana Perjalanan Praktis
+        </span>
+        <h1 class="font-headline fw-bold display-5 text-white mb-3" style="max-width: 740px;">
+          Pilihan Paket Wisata Keluarga Kota Batu
+        </h1>
+        <p class="text-white-50 fs-5 mb-0" style="max-width: 640px;">
+          Dirancang agar perjalanan dari satu destinasi ke destinasi lain tetap hemat waktu, ramah anak, dan nyaman untuk keluarga besar.
+        </p>
+      </div>
+    </section>
+
+    <!-- Daftar Paket Lengkap (Grid Kartu Bergaya Galeri) -->
+    <section class="container py-2 mb-5">
+      <div class="row g-4">
+        {packages.map((pkg) => {
+          const pkgWaUrl = buildWaLink(
+            `Halo Jelajah Batu, saya tertarik dengan paket "${pkg.title}" (${pkg.price}). Mohon info ketersediaannya.`
+          );
+          return (
+            <div class="col-12 col-md-6 col-lg-4">
+              <article id={pkg.slug} class={`card card-jb h-100 overflow-hidden d-flex flex-column ${pkg.popular ? 'card-paket-popular' : ''}`}>
+                <div class="card-jb-img-wrap position-relative">
+                  <img
+                    src={pkg.img}
+                    alt={pkg.alt}
+                    loading="lazy"
+                  />
+                  <span class={`badge rounded-pill position-absolute top-0 start-0 m-3 px-3 py-2 fw-medium ${pkg.popular ? 'bg-jb-secondary text-white' : 'bg-white border border-jb text-jb-primary'}`}>
+                    {pkg.badge}
+                  </span>
+                </div>
+
+                <div class="p-4 bg-white d-flex flex-column justify-content-between flex-grow-1">
+                  <div>
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                      <span class="font-mono-price text-jb-secondary small">{pkg.tag}</span>
+                      <span class="badge rounded-pill bg-jb-badge-soft px-3 py-1 fw-medium">{pkg.minPax}</span>
+                    </div>
+
+                    <h2 class="font-headline fw-bold h4 mb-2">{pkg.title}</h2>
+                    <p class="text-jb-muted small mb-3">{pkg.desc}</p>
+
+                    <div class="mb-3">
+                      <h3 class="h6 fw-semibold mb-2 text-jb-primary">Highlight Rute</h3>
+                      <ul class="list-unstyled d-flex flex-column gap-1 small text-jb-muted mb-0">
+                        {pkg.highlights.map((hl) => (
+                          <li class="d-flex align-items-start gap-2">
+                            <i class="bi bi-check-circle-fill text-jb-secondary mt-1"></i>
+                            <span>{hl}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div class="mb-4">
+                      <h3 class="h6 fw-semibold mb-2 text-jb-primary">Sudah Termasuk</h3>
+                      <div class="d-flex flex-wrap gap-1">
+                        {pkg.includes.map((inc) => (
+                          <span class="badge badge-wrap bg-jb-surface-low text-jb-muted border border-jb fw-normal px-2 py-1">
+                            {inc}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="pt-3 border-top border-jb">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                      <small class="text-jb-muted">Estimasi mulai dari</small>
+                      <span class="font-mono-price text-jb-primary fw-bold fs-6">{pkg.price}</span>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                      <a
+                        href={`/paket/${pkg.slug}`}
+                        class="btn btn-outline-success border-jb text-jb-primary btn-sm px-3 py-2 d-inline-flex align-items-center gap-2 flex-grow-1 justify-content-center"
+                      >
+                        <span>Detail Paket</span>
+                        <i class="bi bi-arrow-right"></i>
+                      </a>
+                      <a
+                        href={pkgWaUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class={`btn btn-sm px-3 py-2 d-inline-flex align-items-center gap-2 flex-grow-1 justify-content-center ${pkg.popular ? 'btn-jb-secondary' : 'btn-jb-primary'}`}
+                      >
+                        <i class="bi bi-whatsapp"></i>
+                        <span>Pesan Paket</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- Cara Pemesanan -->
+    <section class="bg-jb-surface-low border-top border-bottom border-jb py-5 mb-5">
+      <div class="container py-2">
+        <div class="mb-4">
+          <span class="text-jb-secondary text-uppercase fw-semibold small d-block mb-1" style="letter-spacing: 0.06em;">
+            Langkah Mudah
+          </span>
+          <h2 class="font-headline fw-bold h1 mb-0">Alur Pemesanan &amp; Penyesuaian Jadwal</h2>
+        </div>
+
+        <div class="row g-4">
+          {steps.map((step) => (
+            <div class="col-md-4">
+              <article class="card card-jb h-100 overflow-hidden d-flex flex-column">
+                <div class="card-jb-img-wrap position-relative">
+                  <img src={step.img} alt={step.alt} loading="lazy" />
+                  <span class="badge rounded-pill bg-white border border-jb font-mono-price text-jb-secondary position-absolute top-0 start-0 m-3 px-3 py-2 fw-bold">
+                    {step.num}
+                  </span>
+                </div>
+                <div class="p-4">
+                  <h3 class="h5 fw-semibold mb-2">{step.title}</h3>
+                  <p class="text-jb-muted small mb-0">{step.desc}</p>
+                </div>
+              </article>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom Paket CTA -->
+    <section class="container py-2">
+      <div class="card card-jb overflow-hidden bg-jb-surface-low">
+        <div class="row g-0">
+          <div class="col-lg-7 p-4 p-md-5 d-flex flex-column justify-content-center">
+            <h2 class="font-headline fw-bold h2 mb-2">Ingin Rute Khusus untuk Rombongan Keluarga Besar?</h2>
+            <p class="text-jb-muted mb-4">
+              Kami siap menyesuaikan jumlah hari, pilihan vila berhalaman luas, dan destinasi sesuai preferensi keluarga Anda.
+            </p>
+            <div>
+              <a href={customWaUrl} target="_blank" rel="noopener noreferrer" class="btn btn-jb-primary px-4 py-2 d-inline-flex align-items-center gap-2">
+                <i class="bi bi-whatsapp"></i>
+                <span>Konsultasi Paket Custom</span>
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-5 cta-img-wrap">
+            <img
+              src="/images/galeri-coban-talun.jpg"
+              alt="Kawasan vila dan penginapan alam di tengah hutan pinus untuk rombongan keluarga besar di Kota Batu"
+              class="w-100 h-100 object-fit-cover"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</MainLayout>

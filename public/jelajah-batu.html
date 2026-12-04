@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jelajah Batu — Portal Informasi Wisata Keluarga Kota Batu</title>
+    <meta name="description" content="Panduan lengkap destinasi ramah anak, kebun apel segar, air terjun pegunungan, dan rencana perjalanan akhir pekan keluarga di Kota Batu." />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../src/styles/custom.css" />
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <!-- Navbar -->
+    <header class="sticky-top navbar-jb">
+      <nav class="navbar navbar-expand-md py-3" aria-label="Navigasi Utama">
+        <div class="container">
+          <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" href="#beranda">
+            <span class="d-inline-flex align-items-center justify-content-center rounded bg-jb-primary text-white" style="width: 38px; height: 38px;">
+              <i class="bi bi-image-alt fs-5"></i>
+            </span>
+            <span class="d-flex flex-column">
+              <span class="font-headline fw-bold text-jb-primary lh-1" style="font-size: 1.05rem;">Jelajah Batu</span>
+              <small class="text-jb-secondary fw-medium" style="font-size: 0.75rem;">Portal Wisata Keluarga</small>
+            </span>
+          </a>
+
+          <button class="navbar-toggler border-jb" type="button" data-bs-toggle="collapse" data-bs-target="#navbarJelajahBatu" aria-controls="navbarJelajahBatu" aria-expanded="false" aria-label="Buka menu navigasi">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="navbarJelajahBatu">
+            <ul class="navbar-nav mx-auto gap-md-4 my-3 my-md-0">
+              <li class="nav-item"><a class="nav-link nav-link-jb active" href="#beranda">Beranda</a></li>
+              <li class="nav-item"><a class="nav-link nav-link-jb" href="#about">About</a></li>
+              <li class="nav-item"><a class="nav-link nav-link-jb" href="#paket">Paket</a></li>
+              <li class="nav-item"><a class="nav-link nav-link-jb" href="#galeri">Galeri</a></li>
+              <li class="nav-item"><a class="nav-link nav-link-jb" href="#blog">Blog</a></li>
+            </ul>
+            <div class="d-flex">
+              <a href="#destinasi" class="btn btn-jb-primary px-4 py-2">Jelajahi Destinasi</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-grow-1 pb-5">
+      <!-- Hero -->
+      <section id="beranda" class="mb-5">
+        <div class="hero-batu">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCzc_T8U2pWaioxJ7xRSIUTLLMgGXCHtVqz2caYvBvY2heG5ZX_mPGHZqnM4_y9ae7jGGySitO9KTLJMHZsOQ_uUMZJD3BX4Tb5obA5UFvcBTPQVL3zDGb9fjSIjonci273dHtMk0GEsu7nYJ3s3QyS6Zsp8B0rmIF5SdFTH61lXtCI0sXCqBhIINoVEBpNA1U9N_4nxy-k9tlqW_mOjvncfvej3-6_7rXdAT3G5pgaj8ng2DCOaiIMt4TKliE" alt="Pemandangan pagi lembah hijau Kota Batu dan Gunung Panderman di bawah langit biru cerah" class="hero-batu-bg" />
+          <div class="hero-batu-overlay"></div>
+          <div class="container position-relative z-1 pt-5 pb-5 mb-4">
+            <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-jb-secondary text-white small fw-medium mb-3">
+              <i class="bi bi-thermometer-half"></i>
+              <span>19°C Sejuk • 870 mdpl • Kota Batu, Jawa Timur</span>
+            </div>
+            <h1 class="font-headline fw-bold text-white display-5 mb-3" style="max-width: 760px;">
+              Udara Sejuk, Kenangan Hangat untuk Keluarga di Kota Batu
+            </h1>
+            <p class="text-white text-opacity-75 fs-5 mb-4" style="max-width: 650px;">
+              Panduan lengkap destinasi ramah anak, kebun apel segar, air terjun pegunungan, dan rencana perjalanan akhir pekan yang nyaman bagi seluruh keluarga.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="#destinasi" class="btn btn-jb-secondary px-4 py-2 d-inline-flex align-items-center gap-2">
+                <i class="bi bi-compass"></i>
+                <span>Lihat Destinasi Populer</span>
+              </a>
+              <a href="#paket" class="btn btn-outline-light px-4 py-2">Rekomendasi Paket 2H 1M</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="container filter-dock">
+          <div class="bg-white border border-jb rounded-3 p-3 p-md-4 shadow-sm">
+            <div class="row g-3 align-items-center justify-content-between">
+              <div class="col-lg-8 d-flex flex-wrap gap-2" role="group" aria-label="Filter kategori wisata">
+                <button type="button" class="filter-chip active" data-filter="semua" aria-pressed="true">Semua</button>
+                <button type="button" class="filter-chip" data-filter="alam" aria-pressed="false"><i class="bi bi-tree me-1"></i>Alam</button>
+                <button type="button" class="filter-chip" data-filter="edukasi" aria-pressed="false"><i class="bi bi-people me-1"></i>Edukasi</button>
+                <button type="button" class="filter-chip" data-filter="kuliner" aria-pressed="false"><i class="bi bi-cup-hot me-1"></i>Kuliner &amp; Kebun</button>
+              </div>
+              <div class="col-lg-4">
+                <div class="input-group">
+                  <span class="input-group-text bg-jb-surface-low border-jb text-jb-muted"><i class="bi bi-search"></i></span>
+                  <input id="search-destinasi" type="search" class="form-control bg-jb-surface-low border-jb" placeholder="Cari tempat wisata di Batu..." aria-label="Cari tempat wisata di Batu" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Destinasi -->
+      <section id="destinasi" class="container py-4 mb-5">
+        <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4">
+          <div>
+            <span class="text-jb-secondary text-uppercase fw-semibold small d-block mb-1" style="letter-spacing: 0.06em;">Destinasi Pilihan Keluarga</span>
+            <h2 class="font-headline fw-bold h1 mb-0">Tempat Favorit di Kota Batu</h2>
+          </div>
+          <p class="text-jb-muted small mb-0" style="max-width: 400px;">Informasi harga tiket masuk, jam buka, dan kenyamanan akses untuk balita hingga lansia.</p>
+        </div>
+
+        <div id="destination-grid" class="row g-4">
+          <div class="col-12 col-sm-6 col-lg-3 destination-item" data-category="alam" data-title="taman bunga selecta">
+            <article class="card card-jb h-100 overflow-hidden">
+              <div class="card-jb-img-wrap position-relative">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAaaaLHWdKiLNbGkuW7mN8Sx10FhrtK86yLZ3c2R53Ag5x5IadXuFuC7H1eLeBKwrDn-E_kqr3TjSrQDi0n2rSL8iCbKFBbpj_stTv62c3wEoN3beEwyFVB7Py8O_kKISWp5LqJDtGLkRhbwl73IT7Z2l9stBCm9uT4Xuhec7ViLakH2OgQd0z5_rUF3zeR1graljrLuMZ7JjV5g4GWXqW4XbJGgnh1zHvgUPXB9SQjuRmOekc2vw" alt="Hamparan bunga warna-warni di Taman Bunga Selecta Kota Batu" />
+                <span class="badge rounded-pill bg-white border border-jb position-absolute top-0 start-0 m-3 px-3 py-2 fw-medium text-jb-primary">Alam</span>
+              </div>
+              <div class="card-body d-flex flex-column justify-content-between p-4">
+                <div>
+                  <h3 class="h5 fw-semibold mb-2">Taman Bunga Selecta</h3>
+                  <p class="text-jb-muted small mb-3">Taman bunga pegunungan dengan jalur jalan datar, kolam renang anak, dan udara pagi yang segar.</p>
+                </div>
+                <div class="pt-3 border-top border-jb d-flex align-items-center justify-content-between">
+                  <span class="font-mono-price text-jb-primary fw-medium small">Rp 50.000</span>
+                  <span class="text-jb-muted small d-inline-flex align-items-center gap-1"><i class="bi bi-clock text-jb-secondary"></i><span>06.00 – 17.00</span></span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3 destination-item" data-category="alam" data-title="air terjun coban rondo">
+            <article class="card card-jb h-100 overflow-hidden">
+              <div class="card-jb-img-wrap position-relative">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAgRWFDWLT4HLuRRVBon6nMWDgp2poNwujI0lOfiFxC6pX_bzzYMKKRogqfKaXEy5Qm3nFEBhyPO9t3_8L6zYJbm8gJJsvYel-NluPatVbKPi7cDaEY42fSpwJADWFgoPUhhcEFEP9nGM33yj4qHLJZyZEX7-l8mcEceB3-SOV2FnS20iRrXYzEblfqL9eoYd3wjfYWopEiMRYQ5g2aIJLzzjMvMl2VNS6j8Or3qP-DfO3Wh4Cfu0SvyTo" alt="Air Terjun Coban Rondo di tengah hutan pinus Pujon Batu" />
+                <span class="badge rounded-pill bg-white border border-jb position-absolute top-0 start-0 m-3 px-3 py-2 fw-medium text-jb-primary">Alam</span>
+              </div>
+              <div class="card-body d-flex flex-column justify-content-between p-4">
+                <div>
+                  <h3 class="h5 fw-semibold mb-2">Air Terjun Coban Rondo</h3>
+                  <p class="text-jb-muted small mb-3">Air terjun 84 meter di tengah hutan pinus teduh, dilengkapi taman labirin dan area piknik keluarga.</p>
+                </div>
+                <div class="pt-3 border-top border-jb d-flex align-items-center justify-content-between">
+                  <span class="font-mono-price text-jb-primary fw-medium small">Rp 35.000</span>
+                  <span class="text-jb-muted small d-inline-flex align-items-center gap-1"><i class="bi bi-clock text-jb-secondary"></i><span>08.00 – 16.00</span></span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3 destination-item" data-category="edukasi" data-title="jatim park 2 batu secret zoo">
+            <article class="card card-jb h-100 overflow-hidden">
+              <div class="card-jb-img-wrap position-relative">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA8RYlUP7UV_MHAchC0_NDcl7r_uZF48EjWOzdeqn9s1iwVgiHgTXxWdPPSLjer73uvjUqarz1bENodP9dYNFW9KSECsnMv067X_y0U3JJMeyp-sgdD-FgcdqCpGXY-N2gIlktJ74J7AMUw9LMlKm0f9j1eNAwXX6nAinkXwvL2FLsmHsxLWJWhIxwm4EvRcHGW8Pd_RXxp5ECJKY0Y4d2OTTt4YY0VOQeSvOsIev3LdjnNYGT_z6c3IQ" alt="Taman edukasi satwa dan museum modern di Jatim Park 2 Kota Batu" />
+                <span class="badge rounded-pill bg-white border border-jb position-absolute top-0 start-0 m-3 px-3 py-2 fw-medium text-jb-secondary">Edukasi</span>
+              </div>
+              <div class="card-body d-flex flex-column justify-content-between p-4">
+                <div>
+                  <h3 class="h5 fw-semibold mb-2">Jatim Park 2</h3>
+                  <p class="text-jb-muted small mb-3">Kebun binatang interaktif Batu Secret Zoo dan Museum Satwa yang bersih serta ramah kereta bayi.</p>
+                </div>
+                <div class="pt-3 border-top border-jb d-flex align-items-center justify-content-between">
+                  <span class="font-mono-price text-jb-primary fw-medium small">Rp 140.000</span>
+                  <span class="text-jb-muted small d-inline-flex align-items-center gap-1"><i class="bi bi-clock text-jb-secondary"></i><span>08.30 – 16.30</span></span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3 destination-item" data-category="kuliner" data-title="wisata petik apel bumiaji">
+            <article class="card card-jb h-100 overflow-hidden">
+              <div class="card-jb-img-wrap position-relative">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_yYWi_W4C3OOQU9CRaJqWvO3Q01aVLxHJKZk5pEe1DGECBs4Auwl1oquNgCb34omtYRlU4RKjS4VtI6g-w8VCbWL6fC-P5YUw39CXauZL-DLUfaN21YzFcu0ZHUkIr3HKfpVTdmajqZJLa_QP9qIFFZ4cZ6Rlfa0_fEDnpBedGzOuql9AnfZZRATwFqfqsqHtGqk8RBoCzyt_hxrTVNhcwXeGByHk-vNQwz10RkLKXxgbtBqKqTHhxt4" alt="Buah apel segar di kebun wisata petik apel Bumiaji Kota Batu" />
+                <span class="badge rounded-pill bg-white border border-jb position-absolute top-0 start-0 m-3 px-3 py-2 fw-medium text-jb-primary">Kuliner &amp; Kebun</span>
+              </div>
+              <div class="card-body d-flex flex-column justify-content-between p-4">
+                <div>
+                  <h3 class="h5 fw-semibold mb-2">Petik Apel Bumiaji</h3>
+                  <p class="text-jb-muted small mb-3">Pengalaman memetik apel Manalagi dan Anna langsung dari pohonnya sembari belajar budidaya buah.</p>
+                </div>
+                <div class="pt-3 border-top border-jb d-flex align-items-center justify-content-between">
+                  <span class="font-mono-price text-jb-primary fw-medium small">Rp 30.000</span>
+                  <span class="text-jb-muted small d-inline-flex align-items-center gap-1"><i class="bi bi-clock text-jb-secondary"></i><span>07.00 – 16.30</span></span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <p id="empty-filter-msg" class="d-none text-center py-5 text-jb-muted mb-0">
+          Tidak ada destinasi yang cocok dengan pencarian Anda. Coba pilih kategori "Semua".
+        </p>
+      </section>
+
+      <!-- About -->
+      <section id="about" class="bg-jb-surface-low border-top border-bottom border-jb py-5 mb-5">
+        <div class="container py-2">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-7">
+              <span class="text-jb-secondary text-uppercase fw-semibold small d-block mb-1" style="letter-spacing: 0.06em;">Tentang Kota Batu</span>
+              <h2 class="font-headline fw-bold h1 mb-3">Mengapa Keluarga Selalu Kembali ke Kota Batu?</h2>
+              <p class="text-jb-muted mb-4">
+                Dikelilingi lereng Gunung Panderman, Arjuno, dan Welirang, Kota Batu menghadirkan kesejukan alam sekaligus fasilitas wisata edukasi paling lengkap di Jawa Timur. Dalam jarak tempuh kurang dari 20 menit antardestinasi, keluarga dapat menikmati taman bunga, wisata satwa, hingga kuliner hangat di malam hari.
+              </p>
+              <div class="row g-3">
+                <div class="col-sm-4">
+                  <div class="bg-white border border-jb rounded-3 p-3 h-100">
+                    <div class="font-headline fw-bold fs-4 text-jb-primary">870 mdpl</div>
+                    <div class="text-jb-muted small">Ketinggian rata-rata berudara sejuk</div>
+                  </div>
+                </div>
+                <div class="col-sm-4">
+                  <div class="bg-white border border-jb rounded-3 p-3 h-100">
+                    <div class="font-headline fw-bold fs-4 text-jb-secondary">45+ Lokasi</div>
+                    <div class="text-jb-muted small">Destinasi wisata alam &amp; edukasi</div>
+                  </div>
+                </div>
+                <div class="col-sm-4">
+                  <div class="bg-white border border-jb rounded-3 p-3 h-100">
+                    <div class="font-headline fw-bold fs-4 text-jb-primary">18–24°C</div>
+                    <div class="text-jb-muted small">Suhu nyaman sepanjang tahun</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="rounded-3 overflow-hidden border border-jb bg-white">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC2COL2HgvjI4Vt-TKjdFfmALF0LcCTN_HIRsLeWs7LMhJ9B_DUDMaVmuUWG_IeRoACtlfZfuESMAtPDa_7kv8pTSVpMurirtlP9vjuE-UOpTleemvV_TMuoj76zKTtB2KMwpu6Ft5noUr5Q6RYUTjej7cz5XiGpC8HGOqLFe2QQ7zDvDIts_G2oKdl6Qa541TbtDC_AzsfDYX5HS-Q6gSjxfg8ANChaXTcVvqIo-8MgKvjTKAYR_3BXK6K" alt="Perbukitan hijau terasering dan hutan pinus di lembah Kota Batu" class="w-100 object-fit-cover" style="aspect-ratio: 4/3;" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Paket -->
+      <section id="paket" class="container py-4 mb-5">
+        <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4">
+          <div>
+            <span class="text-jb-secondary text-uppercase fw-semibold small d-block mb-1" style="letter-spacing: 0.06em;">Rencana Perjalanan Praktis</span>
+            <h2 class="font-headline fw-bold h1 mb-0">Pilihan Paket Wisata Keluarga</h2>
+          </div>
+          <p class="text-jb-muted small mb-0" style="max-width: 400px;">Susunan rute harian yang efisien agar anak-anak tidak kelelahan di perjalanan.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <article class="card card-jb h-100 p-4 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                  <span class="font-mono-price text-jb-secondary small">1 HARI • EDUKASI</span>
+                  <span class="badge rounded-pill px-3 py-2 fw-medium bg-jb-badge-soft">Ramah Anak</span>
+                </div>
+                <h3 class="h5 fw-semibold mb-2">Sehari Seru Edukasi Satwa</h3>
+                <p class="text-jb-muted small mb-4">Cocok untuk keluarga dengan anak usia sekolah. Sudah termasuk tiket terusan Jatim Park 2, makan siang, dan wisata sore di Alun-Alun Batu.</p>
+              </div>
+              <div class="pt-3 border-top border-jb d-flex align-items-center justify-content-between gap-2">
+                <div>
+                  <small class="text-jb-muted d-block">Mulai dari</small>
+                  <span class="font-mono-price text-jb-primary fw-medium small">Rp 295.000 / org</span>
+                </div>
+                <button type="button" class="btn btn-jb-primary px-3 py-2">Lihat Paket</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-4">
+            <article class="card card-jb card-paket-popular h-100 p-4 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                  <span class="font-mono-price text-jb-secondary small">2H 1M • ALAM &amp; KEBUN</span>
+                  <span class="badge rounded-pill px-3 py-2 fw-medium bg-jb-secondary text-white">Terpopuler</span>
+                </div>
+                <h3 class="h5 fw-semibold mb-2">Akhir Pekan Alam &amp; Apel</h3>
+                <p class="text-jb-muted small mb-4">Mengunjungi Taman Bunga Selecta, kebun apel Bumiaji, Air Terjun Coban Rondo, serta menginap 1 malam di vila keluarga berhalaman luas.</p>
+              </div>
+              <div class="pt-3 border-top border-jb d-flex align-items-center justify-content-between gap-2">
+                <div>
+                  <small class="text-jb-muted d-block">Mulai dari</small>
+                  <span class="font-mono-price text-jb-primary fw-medium small">Rp 485.000 / org</span>
+                </div>
+                <button type="button" class="btn btn-jb-secondary px-3 py-2">Lihat Paket</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-4">
+            <article class="card card-jb h-100 p-4 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                  <span class="font-mono-price text-jb-secondary small">2H 1M • SANTAI</span>
+                  <span class="badge rounded-pill px-3 py-2 fw-medium bg-jb-badge-soft">3 Generasi</span>
+                </div>
+                <h3 class="h5 fw-semibold mb-2">Liburan Santai Keluarga</h3>
+                <p class="text-jb-muted small mb-4">Rute landai ramah lansia tanpa tangga curam, meliputi pemandian air hangat alami, taman bunga, dan pusat oleh-oleh khas Batu.</p>
+              </div>
+              <div class="pt-3 border-top border-jb d-flex align-items-center justify-content-between gap-2">
+                <div>
+                  <small class="text-jb-muted d-block">Mulai dari</small>
+                  <span class="font-mono-price text-jb-primary fw-medium small">Rp 540.000 / org</span>
+                </div>
+                <button type="button" class="btn btn-jb-primary px-3 py-2">Lihat Paket</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Galeri -->
+      <section id="galeri" class="container py-4 mb-5">
+        <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4">
+          <div>
+            <span class="text-jb-secondary text-uppercase fw-semibold small d-block mb-1" style="letter-spacing: 0.06em;">Galeri Visual</span>
+            <h2 class="font-headline fw-bold h1 mb-0">Potret Suasana Kota Batu</h2>
+          </div>
+          <span class="text-jb-primary fw-medium small d-inline-flex align-items-center gap-2">
+            <i class="bi bi-camera text-jb-secondary fs-6"></i>
+            <span>Diabadikan di 4 Sudut Kota</span>
+          </span>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-5">
+            <figure class="card-jb overflow-hidden h-100 mb-0 d-flex flex-column">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC2X9jbkOk4pFQp2IsUG-NaxcmzcE6JVBk8rj0QIt6OMV2agDAg5aUkyk6oCMxfms3Xh6a0MvQO76pHmsuWsurVdCod3nHdQZh9fQiqudBEsQH3oxU58zs7-Y-Jw9HrghJ-vza2TCYfwut850MqbKyWoMDHxUMVQs4N7CoCXUcxo_B8grb07tvol_T4IPwsVT7_Zbs9p_D36RNsSJ2S6CG_pIbkHxWPdaKyrk4ZTGtxiQ7QxqZGAIBvi3cQNQ" alt="Paralayang di langit biru Gunung Banyak Kota Batu" class="gallery-img-main flex-grow-1" />
+              <figcaption class="p-3 d-flex align-items-center justify-content-between bg-white">
+                <span class="fw-semibold">Paralayang Gunung Banyak</span>
+                <span class="text-jb-secondary small fw-medium">Pagi Cerah</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="col-md-7">
+            <div class="row g-4">
+              <div class="col-sm-6">
+                <figure class="card-jb overflow-hidden mb-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCeBFT71iYL28GFO39VfyinX6dIM87h6DiZeNFhuZxsN5kiqkcX_M_7ML04KV7Rt53gQQ99d5UKTFfyjJID6W7Tf-SaDEiTN9cHp-I-SPTw4mjFzJCEX1Z6o9LWMDYJW8yYNhjI_j4pbddOLxv6btBPWET1lh07jy9wOT9xz_0P0qJ8BYuyI54ro5gOUauO2RryB7-8-z4J0tg3y1pRI4NClXOLJxD-mc2kDphGJ6jm9zN6lFwB4-aeYs7T" alt="Bianglala putih di Alun-Alun Kota Batu" class="gallery-img-sub" />
+                  <figcaption class="p-3 fw-semibold bg-white">Alun-Alun Kota Batu</figcaption>
+                </figure>
+              </div>
+              <div class="col-sm-6">
+                <figure class="card-jb overflow-hidden mb-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_yYWi_W4C3OOQU9CRaJqWvO3Q01aVLxHJKZk5pEe1DGECBs4Auwl1oquNgCb34omtYRlU4RKjS4VtI6g-w8VCbWL6fC-P5YUw39CXauZL-DLUfaN21YzFcu0ZHUkIr3HKfpVTdmajqZJLa_QP9qIFFZ4cZ6Rlfa0_fEDnpBedGzOuql9AnfZZRATwFqfqsqHtGqk8RBoCzyt_hxrTVNhcwXeGByHk-vNQwz10RkLKXxgbtBqKqTHhxt4" alt="Apel segar di kebun Bumiaji" class="gallery-img-sub" />
+                  <figcaption class="p-3 fw-semibold bg-white">Panen Apel Bumiaji</figcaption>
+                </figure>
+              </div>
+              <div class="col-12">
+                <figure class="card-jb overflow-hidden mb-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAgRWFDWLT4HLuRRVBon6nMWDgp2poNwujI0lOfiFxC6pX_bzzYMKKRogqfKaXEy5Qm3nFEBhyPO9t3_8L6zYJbm8gJJsvYel-NluPatVbKPi7cDaEY42fSpwJADWFgoPUhhcEFEP9nGM33yj4qHLJZyZEX7-l8mcEceB3-SOV2FnS20iRrXYzEblfqL9eoYd3wjfYWopEiMRYQ5g2aIJLzzjMvMl2VNS6j8Or3qP-DfO3Wh4Cfu0SvyTo" alt="Kesegaran Air Terjun Coban Rondo" class="gallery-img-sub" />
+                  <figcaption class="p-3 d-flex align-items-center justify-content-between bg-white">
+                    <span class="fw-semibold">Hutan Pinus Coban Rondo</span>
+                    <span class="text-jb-primary small fw-medium">Wisata Alam</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Blog -->
+      <section id="blog" class="container py-4">
+        <div class="mb-4">
+          <span class="text-jb-secondary text-uppercase fw-semibold small d-block mb-1" style="letter-spacing: 0.06em;">Blog &amp; Panduan</span>
+          <h2 class="font-headline fw-bold h1 mb-0">Tips Liburan Nyaman Bersama Keluarga</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <article class="card card-jb h-100 p-4 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <span class="badge rounded-pill bg-jb-badge-soft px-3 py-1 fw-medium">Tips Rute</span>
+                  <span class="font-mono-price text-jb-muted small">5 mnt baca</span>
+                </div>
+                <h3 class="h5 fw-semibold mb-2">Rute Alternatif Bebas Macet Menuju Batu Saat Akhir Pekan</h3>
+                <p class="text-jb-muted small mb-4">Simak jam keberangkatan terbaik dari Surabaya atau Malang serta jalur alternatif melalui Karangploso agar perjalanan anak tetap nyaman.</p>
+              </div>
+              <a href="#blog" class="text-jb-secondary fw-medium text-decoration-none d-inline-flex align-items-center gap-1 small">
+                <span>Baca Panduan</span>
+                <i class="bi bi-arrow-right"></i>
+              </a>
+            </article>
+          </div>
+
+          <div class="col-md-4">
+            <article class="card card-jb h-100 p-4 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <span class="badge rounded-pill bg-jb-badge-soft px-3 py-1 fw-medium">Kuliner</span>
+                  <span class="font-mono-price text-jb-muted small">4 mnt baca</span>
+                </div>
+                <h3 class="h5 fw-semibold mb-2">5 Tempat Makan Hangat Ramah Anak di Sekitar Alun-Alun Batu</h3>
+                <p class="text-jb-muted small mb-4">Mulai dari susu segar KUD Batu, pos ketan legendaris, hingga restoran keluarga berhalaman bermain yang tidak terlalu pedas.</p>
+              </div>
+              <a href="#blog" class="text-jb-secondary fw-medium text-decoration-none d-inline-flex align-items-center gap-1 small">
+                <span>Baca Panduan</span>
+                <i class="bi bi-arrow-right"></i>
+              </a>
+            </article>
+          </div>
+
+          <div class="col-md-4">
+            <article class="card card-jb h-100 p-4 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <span class="badge rounded-pill bg-jb-badge-soft px-3 py-1 fw-medium">Keluarga</span>
+                  <span class="font-mono-price text-jb-muted small">3 mnt baca</span>
+                </div>
+                <h3 class="h5 fw-semibold mb-2">Daftar Perlengkapan Wajib Saat Membawa Balita ke Dataran Tinggi</h3>
+                <p class="text-jb-muted small mb-4">Suhu sore di Kota Batu bisa turun hingga 17°C. Pastikan jaket tipis berlapis, sepatu antiselip, dan camilan sehat tersedia.</p>
+              </div>
+              <a href="#blog" class="text-jb-secondary fw-medium text-decoration-none d-inline-flex align-items-center gap-1 small">
+                <span>Baca Panduan</span>
+                <i class="bi bi-arrow-right"></i>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-jb-primary text-white mt-auto">
+      <div class="container py-5">
+        <div class="row g-4">
+          <div class="col-md-5">
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <span class="d-inline-flex align-items-center justify-content-center rounded bg-jb-secondary text-white" style="width: 38px; height: 38px;">
+                <i class="bi bi-image-alt fs-5"></i>
+              </span>
+              <span class="font-headline fw-bold fs-5">Jelajah Batu</span>
+            </div>
+            <p class="text-white-50 small mb-0" style="max-width: 360px;">
+              Portal informasi wisata keluarga Kota Batu. Membantu orang tua merencanakan liburan akhir pekan yang sejuk, aman, dan berkesan.
+            </p>
+          </div>
+          <div class="col-6 col-md-3">
+            <h6 class="fw-semibold mb-3">Navigasi</h6>
+            <ul class="list-unstyled d-flex flex-column gap-2 small mb-0">
+              <li><a href="#beranda" class="text-white-50 text-decoration-none">Beranda</a></li>
+              <li><a href="#about" class="text-white-50 text-decoration-none">About</a></li>
+              <li><a href="#paket" class="text-white-50 text-decoration-none">Paket</a></li>
+              <li><a href="#galeri" class="text-white-50 text-decoration-none">Galeri</a></li>
+              <li><a href="#blog" class="text-white-50 text-decoration-none">Blog</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-4">
+            <h6 class="fw-semibold mb-3">Pusat Informasi Wisata</h6>
+            <p class="text-white-50 small mb-2">Jl. Panglima Sudirman No. 507, Pesanggrahan, Kota Batu, Jawa Timur 65313</p>
+            <p class="font-mono-price small mb-0" style="color: var(--jb-secondary-container);">08.00 – 17.00 WIB • Setiap Hari</p>
+          </div>
+        </div>
+      </div>
+      <div class="border-top border-white border-opacity-10">
+        <div class="container py-3 d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2 small text-white-50">
+          <span>© 2026 Jelajah Batu. Informasi Wisata Keluarga Kota Batu.</span>
+          <span>Jawa Timur, Indonesia</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const chips = document.querySelectorAll('.filter-chip');
+      const items = document.querySelectorAll('.destination-item');
+      const searchInput = document.getElementById('search-destinasi');
+      const emptyMsg = document.getElementById('empty-filter-msg');
+      let activeFilter = 'semua';
+
+      function applyFilter() {
+        const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        let visibleCount = 0;
+        items.forEach((item) => {
+          const cat = item.getAttribute('data-category') || '';
+          const title = item.getAttribute('data-title') || '';
+          const matchesCat = activeFilter === 'semua' || cat === activeFilter;
+          const matchesQuery = !query || title.includes(query);
+          if (matchesCat && matchesQuery) {
+            item.classList.remove('d-none');
+            visibleCount++;
+          } else {
+            item.classList.add('d-none');
+          }
+        });
+        if (emptyMsg) {
+          emptyMsg.classList.toggle('d-none', visibleCount > 0);
+        }
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeFilter = chip.getAttribute('data-filter') || 'semua';
+          chips.forEach((c) => {
+            const isSelected = c === chip;
+            c.classList.toggle('active', isSelected);
+            c.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          });
+          applyFilter();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilter);
+      }
+    </script>
+  </body>
+</html>

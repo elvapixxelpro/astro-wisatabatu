@@ -1,0 +1,220 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { galleryItems } from '../data/siteData';
+---
+
+<MainLayout
+  title="Galeri Wisata — Jelajah Batu"
+  description="Kumpulan potret suasana alam, taman bunga, wisata malam, dan kuliner keluarga di Kota Batu, Jawa Timur."
+>
+  <Navbar />
+
+  <main class="flex-grow-1 pb-5">
+    <!-- Page Header -->
+    <section class="bg-jb-primary text-white py-5 mb-5">
+      <div class="container py-2">
+        <nav aria-label="breadcrumb" class="mb-3">
+          <ol class="breadcrumb small mb-0">
+            <li class="breadcrumb-item"><a href="/" class="text-white-50 text-decoration-none">Beranda</a></li>
+            <li class="breadcrumb-item active text-white" aria-current="page">Galeri</li>
+          </ol>
+        </nav>
+        <span class="text-uppercase fw-semibold small d-block mb-2" style="color: var(--jb-secondary-container); letter-spacing: 0.06em;">
+          Galeri Visual
+        </span>
+        <h1 class="font-headline fw-bold display-5 text-white mb-3" style="max-width: 720px;">
+          Potret Suasana Kota Batu Sepanjang Hari
+        </h1>
+        <p class="text-white-50 fs-5 mb-0" style="max-width: 640px;">
+          Dari kabut pagi di hutan pinus, kesegaran kebun apel Bumiaji, hingga gemerlap lampu malam untuk wisata keluarga.
+        </p>
+      </div>
+    </section>
+
+    <!-- Filter & Grid Galeri -->
+    <section class="container py-2">
+      <div class="row g-3 align-items-center justify-content-between mb-3">
+        <div class="col-lg-8 d-flex flex-wrap gap-2" role="group" aria-label="Filter kategori galeri">
+          <button type="button" class="filter-chip galeri-chip active" data-filter="semua" aria-pressed="true">
+            Semua Foto
+          </button>
+          <button type="button" class="filter-chip galeri-chip" data-filter="alam" aria-pressed="false">
+            <i class="bi bi-tree me-1"></i>Alam
+          </button>
+          <button type="button" class="filter-chip galeri-chip" data-filter="keluarga" aria-pressed="false">
+            <i class="bi bi-people me-1"></i>Keluarga
+          </button>
+          <button type="button" class="filter-chip galeri-chip" data-filter="kuliner" aria-pressed="false">
+            <i class="bi bi-cup-hot me-1"></i>Kuliner &amp; Kebun
+          </button>
+          <button type="button" class="filter-chip galeri-chip" data-filter="malam" aria-pressed="false">
+            <i class="bi bi-moon-stars me-1"></i>Wisata Malam
+          </button>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="input-group">
+            <span class="input-group-text bg-white border-jb text-jb-muted">
+              <i class="bi bi-search"></i>
+            </span>
+            <input
+              id="search-galeri"
+              type="search"
+              class="form-control bg-white border-jb"
+              placeholder="Cari foto atau lokasi di Batu..."
+              aria-label="Cari foto galeri"
+            />
+          </div>
+        </div>
+      </div>
+
+      <p class="text-jb-muted small mb-4">Klik foto untuk memperbesar tampilan</p>
+
+      <div class="row g-4">
+        {galleryItems.map((item) => {
+          const searchBlob = `${item.title} ${item.location} ${item.caption} ${item.category}`.toLowerCase();
+          return (
+            <div class="col-12 col-sm-6 col-lg-4 galeri-item" data-category={item.category} data-search={searchBlob}>
+              <figure
+                class="card card-jb h-100 overflow-hidden mb-0 galeri-trigger"
+                role="button"
+                tabindex="0"
+                data-bs-toggle="modal"
+                data-bs-target="#galeriLightboxModal"
+                data-img={item.img}
+                data-title={item.title}
+                data-location={item.location}
+                data-caption={item.caption}
+                data-alt={item.alt}
+              >
+                <div class="card-jb-img-wrap position-relative">
+                  <img src={item.img} alt={item.alt} loading="lazy" />
+                  <span class="badge rounded-pill bg-white border border-jb text-jb-primary position-absolute top-0 start-0 m-3 px-3 py-2 fw-medium text-capitalize">
+                    {item.category}
+                  </span>
+                </div>
+                <figcaption class="p-4 bg-white d-flex flex-column justify-content-between flex-grow-1">
+                  <div>
+                    <h2 class="h5 fw-semibold mb-1">{item.title}</h2>
+                    <p class="text-jb-muted small mb-3">{item.caption}</p>
+                  </div>
+                  <div class="pt-2 border-top border-jb d-flex align-items-center justify-content-between small">
+                    <span class="text-jb-secondary fw-medium d-inline-flex align-items-center gap-1">
+                      <i class="bi bi-geo-alt"></i>
+                      <span>{item.location}</span>
+                    </span>
+                    <span class="text-jb-muted"><i class="bi bi-arrows-fullscreen"></i></span>
+                  </div>
+                </figcaption>
+              </figure>
+            </div>
+          );
+        })}
+      </div>
+
+      <p id="empty-galeri-msg" class="d-none text-center py-5 text-jb-muted mb-0">
+        Tidak ada foto yang cocok dengan pencarian Anda.
+      </p>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div class="modal fade" id="galeriLightboxModal" tabindex="-1" aria-labelledby="lightboxTitle" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-jb overflow-hidden">
+          <div class="modal-header border-jb">
+            <div>
+              <h2 class="modal-title h5 font-headline fw-bold mb-0" id="lightboxTitle">Judul Foto</h2>
+              <small class="text-jb-secondary fw-medium" id="lightboxLocation"></small>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body p-0 bg-jb-surface-low">
+            <img id="lightboxImg" src="" alt="" class="w-100 object-fit-cover" style="max-height: 70vh;" />
+          </div>
+          <div class="modal-footer justify-content-start border-jb">
+            <p id="lightboxCaption" class="text-jb-muted small mb-0"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+
+  <script>
+    const chips = document.querySelectorAll('.galeri-chip');
+    const items = document.querySelectorAll('.galeri-item');
+    const searchInput = document.getElementById('search-galeri') as HTMLInputElement | null;
+    const emptyMsg = document.getElementById('empty-galeri-msg');
+    let activeCategory = 'semua';
+
+    function applyGaleriFilter() {
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      let visibleCount = 0;
+
+      items.forEach((item) => {
+        const cat = item.getAttribute('data-category') || '';
+        const text = item.getAttribute('data-search') || '';
+        const matchesCat = activeCategory === 'semua' || cat === activeCategory;
+        const matchesQuery = !query || text.includes(query);
+
+        if (matchesCat && matchesQuery) {
+          item.classList.remove('d-none');
+          visibleCount++;
+        } else {
+          item.classList.add('d-none');
+        }
+      });
+
+      if (emptyMsg) {
+        emptyMsg.classList.toggle('d-none', visibleCount > 0);
+      }
+    }
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        activeCategory = chip.getAttribute('data-filter') || 'semua';
+        chips.forEach((c) => {
+          const isCurrent = c === chip;
+          c.classList.toggle('active', isCurrent);
+          c.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+        });
+        applyGaleriFilter();
+      });
+    });
+
+    searchInput?.addEventListener('input', applyGaleriFilter);
+
+    const lightboxImg = document.getElementById('lightboxImg') as HTMLImageElement | null;
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxLocation = document.getElementById('lightboxLocation');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+
+    document.querySelectorAll('.galeri-trigger').forEach((trigger) => {
+      const populateModal = () => {
+        const img = trigger.getAttribute('data-img') || '';
+        const alt = trigger.getAttribute('data-alt') || '';
+        const title = trigger.getAttribute('data-title') || '';
+        const location = trigger.getAttribute('data-location') || '';
+        const caption = trigger.getAttribute('data-caption') || '';
+
+        if (lightboxImg) {
+          lightboxImg.src = img;
+          lightboxImg.alt = alt;
+        }
+        if (lightboxTitle) lightboxTitle.textContent = title;
+        if (lightboxLocation) lightboxLocation.textContent = location;
+        if (lightboxCaption) lightboxCaption.textContent = caption;
+      };
+
+      trigger.addEventListener('click', populateModal);
+      trigger.addEventListener('keydown', (e) => {
+        if ((e as KeyboardEvent).key === 'Enter' || (e as KeyboardEvent).key === ' ') {
+          populateModal();
+        }
+      });
+    });
+  </script>
+</MainLayout>

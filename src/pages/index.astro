@@ -1,11 +1,672 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import MainLayout from '../layouts/MainLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import {
+  destinations,
+  advantages,
+  packages,
+  testimonials,
+  faqs,
+  blogs,
+  buildWaLink
+} from '../data/siteData';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const ctaWaUrl = buildWaLink(
+  'Halo Jelajah Batu, saya ingin konsultasi rencana liburan keluarga ke Kota Batu.'
+);
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<MainLayout>
+  <Navbar />
+
+  <main class="flex-grow-1 pb-5">
+    <!-- Section 1: Hero + Quick Filter Dock -->
+    <section id="beranda" class="mb-5">
+      <div class="hero-batu">
+        <img
+          src="/images/gunung-panderman.jpg"
+          alt="Pemandangan pagi lembah hijau Kota Batu dan Gunung Panderman di bawah langit biru cerah"
+          class="hero-batu-bg"
+        />
+        <div class="hero-batu-overlay"></div>
+
+        <div class="container position-relative z-1 pt-5 pb-5 mb-4">
+          <div class="d-inline-flex flex-wrap mw-100 align-items-center gap-2 px-3 py-1 rounded-pill bg-jb-secondary text-white small fw-medium mb-3">
+            <i class="bi bi-thermometer-half"></i>
+            <span>19°C Sejuk • 870 mdpl • Kota Batu, Jawa Timur</span>
+          </div>
+
+          <h1 class="font-headline fw-bold text-white display-5 mb-3" style="max-width: 760px;">
+            Udara Sejuk, Kenangan Hangat untuk Keluarga di Kota Batu
+          </h1>
+
+          <p class="text-white text-opacity-75 fs-5 mb-4" style="max-width: 650px;">
+            Panduan lengkap destinasi ramah anak, kebun apel segar, air terjun pegunungan, dan rencana perjalanan akhir pekan yang nyaman bagi seluruh keluarga.
+          </p>
+
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#destinasi" class="btn btn-jb-secondary px-4 py-2 d-inline-flex align-items-center gap-2">
+              <i class="bi bi-compass"></i>
+              <span>Lihat Destinasi Populer</span>
+            </a>
+            <a href="#paket" class="btn btn-outline-light px-4 py-2">
+              Rekomendasi Paket 2H 1M
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Docked Search Bar -->
+      <div class="container filter-dock">
+        <div class="bg-white border border-jb rounded-3 p-3 p-md-4 shadow-sm">
+          <div class="row g-3 align-items-center justify-content-between">
+            <div class="col-12">
+              <div class="input-group">
+                <span class="input-group-text bg-jb-surface-low border-jb text-jb-muted">
+                  <i class="bi bi-search"></i>
+                </span>
+                <input
+                  id="search-destinasi"
+                  type="search"
+                  class="form-control bg-jb-surface-low border-jb"
+                  placeholder="Cari tempat wisata di Batu..."
+                  aria-label="Cari tempat wisata di Batu"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: About Singkat Kota Batu (Di bawah Hero) -->
+    <section id="about" class="bg-jb-surface-low border-top border-bottom border-jb py-5 mb-5">
+      <div class="container py-2">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-7">
+            <span class="text-jb-secondary text-uppercase fw-semibold small d-block mb-1" style="letter-spacing: 0.06em;">
+              Tentang Kota Batu
+            </span>
+            <h2 class="font-headline fw-bold h1 mb-3">
+              Mengapa Keluarga Selalu Kembali ke Kota Batu?
+            </h2>
+            <p class="text-jb-muted mb-4">
+              Dikelilingi lereng Gunung Panderman, Arjuno, dan Welirang, Kota Batu menghadirkan kesejukan alam sekaligus fasilitas wisata edukasi paling lengkap di Jawa Timur. Dalam jarak tempuh kurang dari 20 menit antardestinasi, keluarga dapat menikmati taman bunga, wisata satwa, hingga kuliner hangat di malam hari.
+            </p>
+
+            <div class="row g-3 mb-4">
+              <div class="col-sm-4">
+                <div class="bg-white border border-jb rounded-3 p-3 h-100">
+                  <div class="font-headline fw-bold fs-4 text-jb-primary">870 mdpl</div>
+                  <div class="text-jb-muted small">Ketinggian rata-rata berudara sejuk</div>
+                </div>
+              </div>
+              <div class="col-sm-4">
+                <div class="bg-white border border-jb rounded-3 p-3 h-100">
+                  <div class="font-headline fw-bold fs-4 text-jb-secondary">45+ Lokasi</div>
+                  <div class="text-jb-muted small">Destinasi wisata alam &amp; edukasi</div>
+                </div>
+              </div>
+              <div class="col-sm-4">
+                <div class="bg-white border border-jb rounded-3 p-3 h-100">
+                  <div class="font-headline fw-bold fs-4 text-jb-primary">18–24°C</div>
+                  <div class="text-jb-muted small">Suhu nyaman sepanjang tahun</div>
+                </div>
+              </div>
+            </div>
+
+            <a href="/about" class="text-jb-secondary fw-medium text-decoration-none d-inline-flex align-items-center gap-1 small">
+              <span>Selengkapnya tentang Jelajah Batu</span>
+              <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="rounded-3 overflow-hidden border border-jb bg-white">
+              <img
+                src="/images/hutan-pinus.jpg"
+                alt="Perbukitan hijau terasering dan hutan pinus di lembah Kota Batu"
+                class="w-100 object-fit-cover"
+                style="aspect-ratio: 4/3;"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Keunggulan -->
+    <section id="keunggulan" class="container py-4 mb-5">
+      <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4">
+        <div>
+          <span class="text-jb-secondary text-uppercase fw-semibold small d-block mb-1" style="letter-spacing: 0.06em;">
+            Keunggulan Kami
+          </span>
+          <h2 class="font-headline fw-bold h1 mb-0">Kenapa Rencanakan Liburan Bersama Kami?</h2>
+        </div>
+        <p class="text-jb-muted small mb-0" style="max-width: 400px;">
+          Disusun langsung oleh kurator lokal Kota Batu agar momen kebersamaan keluarga tetap tenang dan terarah.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        {advantages.map((adv) => (
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="card card-jb h-100 overflow-hidden d-flex flex-column">
+              <div class="card-jb-img-wrap position-relative">
+                <img src={adv.img} alt={adv.alt} loading="lazy" />
+                <span class="badge rounded-pill bg-white border border-jb text-jb-primary position-absolute top-0 start-0 m-3 px-3 py-2 fw-medium">
+                  {adv.metric}
+                </span>
+              </div>
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <span class="d-inline-flex align-items-center justify-content-center rounded bg-jb-surface-low text-jb-primary border border-jb flex-shrink-0" style="width: 34px; height: 34px;">
+                    <i class={`bi ${adv.icon}`}></i>
+                  </span>
+                  <h3 class="h6 fw-semibold mb-0">{adv.title}</h3>
+                </div>
+                <p class="text-jb-muted small mb-0">{adv.desc}</p>
+              </div>
+            </article>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Section 4: Destinasi Pilihan (Di atas Rencana Perjalanan / Paket) -->
+    <section id="destinasi" class="container py-4 mb-5">
+      <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4">
+        <div>
+          <span class="text-jb-secondary text-uppercase fw-semibold small d-block mb-1" style="letter-spacing: 0.06em;">
+            Destinasi Pilihan Keluarga
+          </span>
+          <h2 class="font-headline fw-bold h1 mb-0">Tempat Favorit di Kota Batu</h2>
+        </div>
+        <p class="text-jb-muted small mb-0" style="max-width: 400px;">
+          Informasi harga tiket masuk, jam buka, dan kenyamanan akses untuk balita hingga lansia.
+        </p>
+      </div>
+
+      <div id="destination-grid" class="row g-4">
+        {destinations.map((item) => (
+          <div class="col-12 col-sm-6 col-lg-3 destination-item" data-category={item.category} data-title={item.searchKey}>
+            <article class="card card-jb h-100 overflow-hidden">
+              <div class="card-jb-img-wrap position-relative">
+                <img src={item.img} alt={item.alt} loading="lazy" />
+                <span class={`badge rounded-pill bg-white border border-jb position-absolute top-0 start-0 m-3 px-3 py-2 fw-medium ${item.badgeClass}`}>
+                  {item.badge}
+                </span>
+              </div>
+              <div class="card-body d-flex flex-column justify-content-between p-4">
+                <div>
+                  <h3 class="h5 fw-semibold mb-2">{item.title}</h3>
+                  <p class="text-jb-muted small mb-3">{item.desc}</p>
+                </div>
+                <div class="pt-3 border-top border-jb d-flex flex-wrap align-items-center justify-content-between gap-2">
+                  <span class="font-mono-price text-jb-primary fw-medium small">{item.price}</span>
+                  <span class="text-jb-muted small d-inline-flex align-items-center gap-1">
+                    <i class="bi bi-clock text-jb-secondary"></i>
+                    <span>{item.hours}</span>
+                  </span>
+                </div>
+              </div>
+            </article>
+          </div>
+        ))}
+      </div>
+
+      <p id="empty-filter-msg" class="d-none text-center py-5 text-jb-muted mb-0">
+        Tidak ada destinasi yang cocok dengan pencarian Anda.
+      </p>
+    </section>
+
+    <!-- Section 5: Paket Wisata Keluarga -->
+    <section id="paket" class="container py-4 mb-5">
+      <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4">
+        <div>
+          <span class="text-jb-secondary text-uppercase fw-semibold small d-block mb-1" style="letter-spacing: 0.06em;">
+            Rencana Perjalanan Praktis
+          </span>
+          <h2 class="font-headline fw-bold h1 mb-0">Pilihan Paket Wisata Keluarga</h2>
+        </div>
+        <div class="d-flex flex-column align-items-md-end gap-1">
+          <p class="text-jb-muted small mb-0" style="max-width: 400px;">
+            Susunan rute harian yang efisien agar anak-anak tidak kelelahan di perjalanan.
+          </p>
+          <a href="/paket" class="text-jb-secondary fw-medium text-decoration-none d-inline-flex align-items-center gap-1 small">
+            <span>Lihat Semua Paket</span>
+            <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-5">
+          <article class="card card-jb card-paket-popular overflow-hidden h-100 d-flex flex-column">
+            <div class="position-relative flex-grow-1" style="min-height: 240px;">
+              <img
+                src={packages[1].img}
+                alt={packages[1].alt}
+                class="w-100 h-100 object-fit-cover"
+                loading="lazy"
+              />
+              <span class="badge rounded-pill bg-jb-secondary text-white position-absolute top-0 end-0 m-3 px-3 py-2 fw-medium">
+                {packages[1].badge}
+              </span>
+            </div>
+            <div class="p-4 bg-white d-flex flex-column justify-content-between">
+              <div>
+                <span class="font-mono-price text-jb-secondary small d-block mb-2">{packages[1].tag}</span>
+                <h3 class="h4 fw-semibold mb-2">{packages[1].title}</h3>
+                <p class="text-jb-muted small mb-4">{packages[1].desc}</p>
+              </div>
+              <div class="pt-3 border-top border-jb d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <div>
+                  <small class="text-jb-muted d-block">Mulai dari</small>
+                  <span class="font-mono-price text-jb-primary fw-bold">{packages[1].price}</span>
+                </div>
+                <a href={`/paket/${packages[1].slug}`} class="btn btn-jb-secondary px-3 py-2">
+                  Lihat Paket
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-7">
+          <div class="row g-4 h-100">
+            <div class="col-sm-6">
+              <article class="card card-jb overflow-hidden h-100 d-flex flex-column">
+                <div class="position-relative">
+                  <img
+                    src={packages[0].img}
+                    alt={packages[0].alt}
+                    class="gallery-img-sub"
+                    loading="lazy"
+                  />
+                  <span class="badge rounded-pill bg-white border border-jb text-jb-primary position-absolute top-0 end-0 m-3 px-3 py-1 fw-medium">
+                    {packages[0].badge}
+                  </span>
+                </div>
+                <div class="p-3 p-md-4 bg-white d-flex flex-column justify-content-between flex-grow-1">
+                  <div>
+                    <span class="font-mono-price text-jb-secondary small d-block mb-1">{packages[0].tag}</span>
+                    <h3 class="h5 fw-semibold mb-2">{packages[0].title}</h3>
+                    <p class="text-jb-muted small mb-3">{packages[0].desc}</p>
+                  </div>
+                  <div class="pt-3 border-top border-jb d-flex flex-wrap align-items-center justify-content-between gap-2">
+                    <div>
+                      <small class="text-jb-muted d-block">Mulai dari</small>
+                      <span class="font-mono-price text-jb-primary fw-bold small">{packages[0].price}</span>
+                    </div>
+                    <a href={`/paket/${packages[0].slug}`} class="btn btn-jb-primary btn-sm px-3 py-2">
+                      Lihat Paket
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-sm-6">
+              <article class="card card-jb overflow-hidden h-100 d-flex flex-column">
+                <div class="position-relative">
+                  <img
+                    src={packages[2].img}
+                    alt={packages[2].alt}
+                    class="gallery-img-sub"
+                    loading="lazy"
+                  />
+                  <span class="badge rounded-pill bg-white border border-jb text-jb-primary position-absolute top-0 end-0 m-3 px-3 py-1 fw-medium">
+                    {packages[2].badge}
+                  </span>
+                </div>
+                <div class="p-3 p-md-4 bg-white d-flex flex-column justify-content-between flex-grow-1">
+                  <div>
+                    <span class="font-mono-price text-jb-secondary small d-block mb-1">{packages[2].tag}</span>
+                    <h3 class="h5 fw-semibold mb-2">{packages[2].title}</h3>
+                    <p class="text-jb-muted small mb-3">{packages[2].desc}</p>
+                  </div>
+                  <div class="pt-3 border-top border-jb d-flex flex-wrap align-items-center justify-content-between gap-2">
+                    <div>
+                      <small class="text-jb-muted d-block">Mulai dari</small>
+                      <span class="font-mono-price text-jb-primary fw-bold small">{packages[2].price}</span>
+                    </div>
+                    <a href={`/paket/${packages[2].slug}`} class="btn btn-jb-primary btn-sm px-3 py-2">
+                      Lihat Paket
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-12">
+              <article class="card card-jb overflow-hidden">
+                <div class="row g-0">
+                  <div class="col-sm-5">
+                    <img
+                      src="/images/galeri-coban-talun.jpg"
+                      alt="Vila keluarga dan taman bunga di tengah hutan pinus Coban Talun Kota Batu untuk paket rombongan custom"
+                      class="w-100 h-100 object-fit-cover"
+                      style="min-height: 180px;"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="col-sm-7 p-3 p-md-4 bg-white d-flex flex-column justify-content-between">
+                    <div>
+                      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+                        <span class="font-mono-price text-jb-secondary small">CUSTOM • FLEKSIBEL</span>
+                        <span class="badge rounded-pill bg-jb-badge-soft px-3 py-1 fw-medium">Rombongan Keluarga</span>
+                      </div>
+                      <h3 class="h5 fw-semibold mb-1">Paket Custom Keluarga Besar</h3>
+                      <p class="text-jb-muted small mb-3">
+                        Susun rute pribadi sesuai usia anak, pilihan vila berhalaman luas, dan destinasi favorit keluarga di Kota Batu.
+                      </p>
+                    </div>
+                    <div class="pt-2 border-top border-jb d-flex flex-wrap align-items-center justify-content-between gap-2">
+                      <span class="font-mono-price text-jb-primary fw-bold small">Konsultasi Gratis</span>
+                      <a href="/paket" class="btn btn-outline-success border-jb text-jb-primary btn-sm px-3 py-2">
+                        Lihat Semua Paket
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Galeri Visual -->
+    <section id="galeri" class="container py-4 mb-5">
+      <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4">
+        <div>
+          <span class="text-jb-secondary text-uppercase fw-semibold small d-block mb-1" style="letter-spacing: 0.06em;">
+            Galeri Visual
+          </span>
+          <h2 class="font-headline fw-bold h1 mb-0">Potret Suasana Kota Batu</h2>
+        </div>
+        <a href="/galeri" class="text-jb-primary fw-medium small d-inline-flex align-items-center gap-2 text-decoration-none">
+          <i class="bi bi-camera text-jb-secondary fs-6"></i>
+          <span>Lihat Semua Galeri</span>
+          <i class="bi bi-arrow-right text-jb-secondary"></i>
+        </a>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-5">
+          <figure class="card-jb overflow-hidden h-100 mb-0 d-flex flex-column">
+            <img
+              src="/images/paralayang.jpg"
+              alt="Paralayang di langit biru Gunung Banyak Kota Batu"
+              class="gallery-img-main flex-grow-1"
+              loading="lazy"
+            />
+            <figcaption class="p-3 d-flex align-items-center justify-content-between bg-white">
+              <span class="fw-semibold">Paralayang Gunung Banyak</span>
+              <span class="text-jb-secondary small fw-medium">Pagi Cerah</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="col-md-7">
+          <div class="row g-4">
+            <div class="col-sm-6">
+              <figure class="card-jb overflow-hidden mb-0">
+                <img
+                  src="/images/alunalunbatu.jpg"
+                  alt="Bianglala putih di Alun-Alun Kota Batu"
+                  class="gallery-img-sub"
+                  loading="lazy"
+                />
+                <figcaption class="p-3 fw-semibold bg-white">Alun-Alun Kota Batu</figcaption>
+              </figure>
+            </div>
+            <div class="col-sm-6">
+              <figure class="card-jb overflow-hidden mb-0">
+                <img
+                  src="/images/petik%20apel.jpg"
+                  alt="Apel segar di kebun Bumiaji"
+                  class="gallery-img-sub"
+                  loading="lazy"
+                />
+                <figcaption class="p-3 fw-semibold bg-white">Panen Apel Bumiaji</figcaption>
+              </figure>
+            </div>
+            <div class="col-12">
+              <figure class="card-jb overflow-hidden mb-0">
+                <img
+                  src="/images/hutan-pinus.jpg"
+                  alt="Suasana teduh Hutan Pinus Coban Rondo Kota Batu"
+                  class="gallery-img-sub"
+                  loading="lazy"
+                />
+                <figcaption class="p-3 d-flex align-items-center justify-content-between bg-white">
+                  <span class="fw-semibold">Hutan Pinus Coban Rondo</span>
+                  <span class="text-jb-primary small fw-medium">Wisata Alam</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Testimoni Keluarga -->
+    <section id="testimoni" class="bg-jb-surface-low border-top border-bottom border-jb py-5 mb-5">
+      <div class="container py-2">
+        <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4">
+          <div>
+            <span class="text-jb-secondary text-uppercase fw-semibold small d-block mb-1" style="letter-spacing: 0.06em;">
+              Testimoni Pengunjung
+            </span>
+            <h2 class="font-headline fw-bold h1 mb-0">Cerita Hangat dari Keluarga</h2>
+          </div>
+          <p class="text-jb-muted small mb-0" style="max-width: 400px;">
+            Pengalaman nyata para orang tua yang telah menikmati akhir pekan di Kota Batu.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          {testimonials.map((item) => (
+            <div class="col-md-4">
+              <article class="card card-jb h-100 p-4 d-flex flex-column justify-content-between">
+                <div>
+                  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                    <div class="text-warning small" aria-label={`Rating ${item.rating} dari 5`}>
+                      {Array.from({ length: item.rating }).map(() => (
+                        <i class="bi bi-star-fill me-1"></i>
+                      ))}
+                    </div>
+                    <span class="badge badge-wrap rounded-pill bg-jb-badge-soft px-3 py-1 fw-medium">{item.packageName}</span>
+                  </div>
+                  <p class="text-jb-muted small mb-4" style="line-height: 1.65;">
+                    “{item.quote}”
+                  </p>
+                </div>
+
+                <div class="pt-3 border-top border-jb d-flex align-items-center gap-3">
+                  <img
+                    src={item.img}
+                    alt={item.alt}
+                    class="rounded-circle object-fit-cover border border-jb flex-shrink-0"
+                    style="width: 46px; height: 46px;"
+                    loading="lazy"
+                  />
+                  <div>
+                    <div class="fw-semibold small">{item.name} • {item.city}</div>
+                    <div class="text-jb-muted" style="font-size: 0.78rem;">{item.familyNote}</div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: Blog & Panduan -->
+    <section id="blog" class="container py-4 mb-5">
+      <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4">
+        <div>
+          <span class="text-jb-secondary text-uppercase fw-semibold small d-block mb-1" style="letter-spacing: 0.06em;">
+            Blog &amp; Panduan
+          </span>
+          <h2 class="font-headline fw-bold h1 mb-0">Tips Liburan Nyaman Bersama Keluarga</h2>
+        </div>
+        <a href="/blog" class="text-jb-secondary fw-medium text-decoration-none d-inline-flex align-items-center gap-1 small">
+          <span>Lihat Semua Artikel</span>
+          <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+
+      <div class="row g-4">
+        {blogs.map((post) => (
+          <div class="col-md-4">
+            <article class="card card-jb h-100 overflow-hidden d-flex flex-column">
+              <div class="card-jb-img-wrap">
+                <img src={post.img} alt={post.alt} loading="lazy" />
+              </div>
+              <div class="p-4 d-flex flex-column justify-content-between flex-grow-1">
+                <div>
+                  <div class="d-flex align-items-center justify-content-between mb-3">
+                    <span class="badge rounded-pill bg-jb-badge-soft px-3 py-1 fw-medium">{post.tag}</span>
+                    <span class="font-mono-price text-jb-muted small">{post.readTime}</span>
+                  </div>
+                  <h3 class="h5 fw-semibold mb-2">{post.title}</h3>
+                  <p class="text-jb-muted small mb-4">{post.desc}</p>
+                </div>
+                <a href={`/blog#${post.slug}`} class="text-jb-secondary fw-medium text-decoration-none d-inline-flex align-items-center gap-1 small">
+                  <span>Baca Panduan</span>
+                  <i class="bi bi-arrow-right"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Section 9: FAQ (Tanpa gambar & rata tengah) -->
+    <section id="faq" class="container py-4 mb-5">
+      <div class="text-center mx-auto mb-4" style="max-width: 680px;">
+        <span class="text-jb-secondary text-uppercase fw-semibold small d-block mb-1" style="letter-spacing: 0.06em;">
+          Pertanyaan Umum
+        </span>
+        <h2 class="font-headline fw-bold h1 mb-3">FAQ Seputar Wisata Kota Batu</h2>
+        <p class="text-jb-muted mb-0">
+          Jawaban ringkas untuk membantu orang tua menyiapkan liburan keluarga yang aman, hemat waktu, dan nyaman bagi anak-anak.
+        </p>
+      </div>
+
+      <div class="mx-auto" style="max-width: 820px;">
+        <div class="accordion accordion-jb" id="faqAccordion">
+          {faqs.map((faq, idx) => (
+            <div class="accordion-item">
+              <h3 class="accordion-header" id={`heading-${faq.id}`}>
+                <button
+                  class={`accordion-button ${idx !== 0 ? 'collapsed' : ''}`}
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target={`#collapse-${faq.id}`}
+                  aria-expanded={idx === 0 ? 'true' : 'false'}
+                  aria-controls={`collapse-${faq.id}`}
+                >
+                  {faq.question}
+                </button>
+              </h3>
+              <div
+                id={`collapse-${faq.id}`}
+                class={`accordion-collapse collapse ${idx === 0 ? 'show' : ''}`}
+                aria-labelledby={`heading-${faq.id}`}
+                data-bs-parent="#faqAccordion"
+              >
+                <div class="accordion-body text-jb-muted small" style="line-height: 1.7;">
+                  {faq.answer}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 10: CTA -->
+    <section id="cta" class="container py-4">
+      <div class="bg-jb-primary text-white rounded-3 overflow-hidden shadow-sm">
+        <div class="row g-0">
+          <div class="col-lg-7 p-4 p-md-5 d-flex flex-column justify-content-center">
+            <div>
+              <span class="badge rounded-pill bg-jb-secondary text-white px-3 py-2 fw-medium mb-3">
+                Konsultasi Rute Gratis
+              </span>
+            </div>
+            <h2 class="font-headline fw-bold h1 text-white mb-3">
+              Siap Rencanakan Akhir Pekan Sejuk di Kota Batu?
+            </h2>
+            <p class="text-white text-opacity-75 mb-4" style="max-width: 540px;">
+              Diskusikan tanggal kunjungan, usia anak, serta preferensi wisata Anda bersama tim lokal kami agar perjalanan keluarga berjalan santai dan berkesan.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a
+                href={ctaWaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-jb-secondary px-4 py-2 d-inline-flex align-items-center gap-2"
+              >
+                <i class="bi bi-whatsapp"></i>
+                <span>Konsultasi via WhatsApp</span>
+              </a>
+              <a href="/paket" class="btn btn-outline-light px-4 py-2">
+                Bandingkan Paket Wisata
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-5 cta-img-wrap">
+            <img
+              src="/images/blog-balita.jpg"
+              alt="Keluarga Indonesia berjalan santai bersama anak di hutan pinus Kota Batu"
+              class="w-100 h-100 object-fit-cover"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <script>
+    const items = document.querySelectorAll('.destination-item');
+    const searchInput = document.getElementById('search-destinasi') as HTMLInputElement | null;
+    const emptyMsg = document.getElementById('empty-filter-msg');
+
+    function applyFilter() {
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      let visibleCount = 0;
+
+      items.forEach((item) => {
+        const title = item.getAttribute('data-title') || '';
+        const matchesQuery = !query || title.includes(query);
+
+        if (matchesQuery) {
+          item.classList.remove('d-none');
+          visibleCount++;
+        } else {
+          item.classList.add('d-none');
+        }
+      });
+
+      if (emptyMsg) {
+        emptyMsg.classList.toggle('d-none', visibleCount > 0);
+      }
+    }
+
+    searchInput?.addEventListener('input', applyFilter);
+  </script>
+</MainLayout>
